@@ -20,7 +20,7 @@ function soundControl(action,label){
 }
 function narration(b){
  if(b.l===2||b.l===3)return '<small>设备点读 · 点绿色单词听发音</small>'
- return '<div class="voicebar">'+soundControl('listen','听本页')+soundControl('chain','连续听')+'<small>'+(b.l===1?'自制英音':'设备朗读')+'</small></div>'
+ return '<div class="voicebar">'+soundControl('listen','听本页')+soundControl('chain','连续听')+'<small>'+(b.l===1?(state.legacyVoice?'逐词慢读':'英音故事'):'设备朗读')+'</small></div>'
 }
 function deviceRead(text,btn,after=()=>{}){
  if(!synth||!window.SpeechSynthesisUtterance){toast('请用支持英语朗读的浏览器打开');stopVoice();return}
@@ -55,12 +55,12 @@ function triggerSound(btn,mode,content){
     if(token!==playback||!modal.open)return
     page++;reader()
     triggerSound(document.querySelector('[data-a=chain]'),'chain')
-   },650)
+   },state.slow ? 1100 : 650)
   }else stopVoice()
  }
  if(active.l===1){
   const fail=()=>{if(playback===token){stopVoice();toast('音频加载失败，请检查网络')}}
-  voicePlayer.src='audio/'+(Number(active.id.slice(1))*4+page)+'.mp3'
+  voicePlayer.src=(state.legacyVoice?'audio/':'audio/story/')+(Number(active.id.slice(1))*4+page)+'.mp3'
   voicePlayer.playbackRate=state.slow ? 0.82 : 1
   voicePlayer.onended=end
   voicePlayer.onerror=fail
