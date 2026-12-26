@@ -136,3 +136,9 @@ GitHub Pages → Settings → Pages → Source 选 `Deploy from a branch`，
 
 `build.py` 生成的所有页面都已提交到仓库，所以**不需要**在 CI 里构建也能访问。
 改完文章记得本地跑一次 `python3 build.py` 再提交。
+
+## 水墨版更新
+
+首页、博客列表、文章和关于页通过 `build.py` 生成。首页的两个阅读项目各自独立，路径为 `maoxuan/` 和 `reading-tree/`。修改文章后运行 `python3 build.py` 即可更新首页、归档、站内搜索、订阅源和站点地图。搜索可用 ⌘K 或 Ctrl+K 打开。页面的主题选择保存在本机。
+
+新版使用 `assets/img/ink.jpg`、`assets/img/books.jpg` 和 `reading-tree/art/hero.jpg`。上文的玻璃材质和首屏动效说明适用于旧版。

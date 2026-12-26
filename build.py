@@ -47,22 +47,12 @@ SITE = {
 
 NAV = [
     ("index.html", "首页"),
+    ("index.html#projects", "项目"),
     ("blog/index.html", "博客"),
-    ("maoxuan/index.html", "毛选"),
     ("about.html", "关于"),
 ]
 
-FAVICON = (
-    "data:image/svg+xml,"
-    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-    "%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E"
-    "%3Cstop offset='0' stop-color='%230a6cff'/%3E"
-    "%3Cstop offset='.55' stop-color='%236d4bff'/%3E"
-    "%3Cstop offset='1' stop-color='%2300c2b2'/%3E%3C/linearGradient%3E%3C/defs%3E"
-    "%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E"
-    "%3Ctext x='32' y='45' font-family='-apple-system,Helvetica,sans-serif' "
-    "font-size='36' font-weight='600' fill='%23fff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"
-)
+FAVICON = "assets/img/mark.svg"
 
 # ---------------------------------------------------------------- tiny markdown
 
@@ -330,16 +320,18 @@ def load_posts():
 def nav_html(prefix: str, active: str):
     items = []
     for href, label in NAV:
-        cls = ' class="is-active"' if href == active else ""
+        cls = ' aria-current="page" class="is-active"' if href == active else ""
         items.append('<a href="%s%s"%s>%s</a>' % (prefix, href, cls, label))
     return """
 <header class="nav-shell">
   <nav class="nav" aria-label="主导航">
     <a class="brand" href="%sindex.html">
-      <span class="brand-mark">M</span>
+      <svg aria-hidden="true" class="brand-mark" viewBox="0 0 52 36"><path fill="currentColor" d="M1 31 19 4l9 14 7-11 16 24H38L30 19l-8 12H11l10-15-2-3L7 31z"/><circle cx="43" cy="6" r="4" fill="#cf4933"/></svg>
       <span>%s</span>
     </a>
     <div class="nav-links">%s</div>
+    <div class="utility">
+    <button type="button" class="open-search" aria-label="搜索站内内容" aria-keyshortcuts="Control+k Meta+k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7.3"/><path d="M16 16l5 5"/></svg></button>
     <button class="theme-toggle" type="button" aria-label="切换主题">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
@@ -348,7 +340,7 @@ def nav_html(prefix: str, active: str):
         <circle cx="12" cy="12" r="4"/>
         <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
       </svg>
-    </button>
+    </button></div>
   </nav>
 </header>""" % (prefix, SITE["name"], "".join(items))
 
@@ -362,17 +354,17 @@ def page_shell(title, desc, body, prefix, active, extra_head=""):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>%s</title>
 <meta name="description" content="%s">
-<meta name="theme-color" content="#e9eef7">
+<meta name="theme-color" content="#faf7ef">
 <meta property="og:title" content="%s">
 <meta property="og:description" content="%s">
 <meta property="og:type" content="website">
 <link rel="icon" href="%s">
-<link rel="stylesheet" href="%sassets/css/style.css">
+<script>try{const t=localStorage.getItem('melo-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="%sassets/css/style.css?v=ink2">
 %s
 </head>
 <body>
-<div class="aurora" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+
 %s
 %s
 <footer class="footer">
@@ -388,7 +380,12 @@ def page_shell(title, desc, body, prefix, active, extra_head=""):
     </div>
   </div>
 </footer>
-<script src="%sassets/js/main.js" defer></script>
+<dialog id="search" aria-label="搜索文章和项目">
+  <form method="dialog"><input type="search" aria-label="搜索文章和项目" placeholder="搜索文章和项目" autocomplete="off"><button>关闭</button></form>
+  <div id="hits">%s</div>
+  <p hidden>没有找到匹配的内容</p>
+</dialog>
+<script src="%sassets/js/main.js?v=ink2" defer></script>
 </body>
 </html>
 """ % (
@@ -396,7 +393,7 @@ def page_shell(title, desc, body, prefix, active, extra_head=""):
         desc,
         full_title,
         desc,
-        FAVICON,
+        prefix + FAVICON,
         prefix,
         extra_head,
         nav_html(prefix, active),
@@ -405,36 +402,17 @@ def page_shell(title, desc, body, prefix, active, extra_head=""):
         SITE["name"],
         SITE["github"],
         prefix,
+        search_items(prefix),
         prefix,
     )
 
 
-def post_card(p: dict, prefix: str = "") -> str:
-    tags = "".join('<span class="tag">%s</span>' % esc(t) for t in p["tags"][:2])
-    return """<a class="card post-card reveal" href="%sblog/%s.html" data-tags="%s">
-  <div class="post-card-body">
-    <div class="post-meta">
-      <time datetime="%s">%s</time><span class="dot"></span><span>%d min</span>%s
-    </div>
-    <h3>%s</h3>
-    <p>%s</p>
-  </div>
-  <span class="post-card-arrow" aria-hidden="true">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 12h14M13 6l6 6-6 6"/>
-    </svg>
-  </span>
-</a>""" % (
-        prefix,
-        p["slug"],
-        esc("|".join(p["tags"])),
-        p["date_iso"],
-        p["date_str"],
-        p["minutes"],
-        tags,
-        esc(p["title"]),
-        esc(p["summary"]),
-    )
+def search_items(prefix):
+    pages=[('reading-tree/', '牛津树乐园', '英语 分级阅读 Oxford Reading Tree'),
+           ('maoxuan/', '毛泽东选集', '毛选 墨读 电子书'),
+           ('about.html', '关于 Melo Zhao', 'GitHub')]
+    pages += [('blog/'+p['slug']+'.html', p['title'], ' '.join(p['tags'])) for p in load_posts()]
+    return ''.join(f'<a href="{prefix}{link}">{esc(title)}<small>{esc(tags)}</small></a>' for link,title,tags in pages)
 
 
 def post_row(p, prefix=""):
@@ -447,7 +425,7 @@ def post_row(p, prefix=""):
   <span class="row-side">
     <span class="row-tag">%s</span>
     <time class="row-date" datetime="%s">%s</time>
-    <svg class="row-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+
   </span>
 </a>""" % (
         prefix,
@@ -465,25 +443,40 @@ def post_row(p, prefix=""):
 
 
 def build_index(posts):
+    rows = "".join(post_row(p) for p in posts[:4])
     body = """
-<main class="page">
-  <div class="wrap home-index">
-    <h1 class="home-name">Melo Zhao</h1>
-    <p class="home-links">
-      <a href="blog/index.html">博客</a>
-      <a href="maoxuan/index.html">毛选</a>
-      <a href="about.html">关于</a>
-    </p>
+<main class="front">
+  <div class="vista">
+    <div class="wrap intro">
+      <h1>Melo <i>Zhao</i><span class="seal" aria-hidden="true">赵</span></h1>
+      <p>写代码，做计算。这里放文章和做过的工具。</p>
+      <div class="contacts">
+       <a href="https://github.com/MeloZhao" target="_blank" rel="noopener">
+         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.69 2.58 1.2 3.2.92.1-.71.38-1.2.69-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.18 1.14-2.95-.12-.28-.5-1.4.1-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.11-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.44.4.34.75 1 .75 2.02v3.03c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>
+         GitHub</a>
+       <a href="feed.xml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="19" r="1.3" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>RSS 订阅</a>
+      </div>
+    </div>
   </div>
-</main>
-"""
-    return page_shell(
-        SITE["name"],
-        "Melo Zhao 的个人站点。",
-        body,
-        "",
-        "index.html",
-    )
+  <div class="wrap">
+    <section id="projects">
+     <h2>个人项目 <em>Projects</em></h2>
+     <div class="projects">
+       <a href="maoxuan/" class="work ink">
+         <span class="work-title">毛泽东选集</span><span>在线阅读 · 沉浸模式</span>
+       </a>
+       <a href="reading-tree/" class="work tree">
+         <span class="work-title">牛津树乐园</span><span>英语绘本 · L1–L9 分级阅读</span>
+       </a>
+     </div>
+    </section>
+    <section class="writing">
+      <div class="headline"><h2>最新文章 <em>Writing</em></h2><a href="blog/index.html">全部文章</a></div>
+      %s
+    </section>
+  </div>
+</main>""" % rows
+    return page_shell(SITE["name"], "Melo Zhao 的博客与个人项目。", body, "", "index.html")
 
 
 def build_blog_index(posts):
@@ -556,18 +549,18 @@ def build_post(posts, idx):
             for lv, hid, tx in p["toc"]
         )
         toc_html = (
-            '<aside class="toc"><p class="toc-title">On this page</p>%s</aside>' % items
+            '<aside class="toc"><p class="toc-title">文章目录</p>%s</aside>' % items
         )
 
     nav_parts = []
     if prev_p:
         nav_parts.append(
-            '<a class="prev" href="../blog/%s.html"><small>← 上一篇</small><strong>%s</strong></a>'
+            '<a class="prev" href="../blog/%s.html"><small>上一篇</small><strong>%s</strong></a>'
             % (prev_p["slug"], esc(prev_p["title"]))
         )
     if next_p:
         nav_parts.append(
-            '<a class="next" href="../blog/%s.html"><small>下一篇 →</small><strong>%s</strong></a>'
+            '<a class="next" href="../blog/%s.html"><small>下一篇</small><strong>%s</strong></a>'
             % (next_p["slug"], esc(next_p["title"]))
         )
     postnav = (
@@ -612,12 +605,13 @@ def build_about():
     body = """
 <main class="page">
   <div class="wrap about-min">
-    <h1 class="about-name">Melo Zhao</h1>
+    <p class="eyebrow">关于我</p><h1 class="about-name">Melo <i>Zhao</i></h1>
     <p class="about-line">写代码，做计算。这里放文章和做过的工具。</p>
     <p class="about-links">
       <a href="https://github.com/MeloZhao" target="_blank" rel="noopener">GitHub</a>
       <a href="blog/index.html">博客</a>
-      <a href="maoxuan/index.html">毛选</a>
+      <a href="maoxuan/">毛选</a>
+      <a href="reading-tree/">牛津树乐园</a>
     </p>
   </div>
 </main>
@@ -660,7 +654,7 @@ def build_feed(posts):
 
 
 def build_sitemap(posts):
-    urls = ["", "about.html", "blog/index.html"]
+    urls = ["", "about.html", "blog/index.html", "maoxuan/", "reading-tree/"]
     urls += ["blog/%s.html" % p["slug"] for p in posts]
     body = "".join(
         "  <url><loc>%s/%s</loc></url>\n" % (SITE["url"], u) for u in urls
