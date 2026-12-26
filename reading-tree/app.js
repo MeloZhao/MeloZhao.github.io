@@ -19,7 +19,7 @@ const all=[...library,...originals],find=id=>all.find(b=>b.id===id)
 let state={level:1,liked:[],done:[],recent:[],page:{},cn:false}
 try{Object.assign(state,JSON.parse(localStorage.getItem('forest-v1')))}catch{}
 let view='home',q='',filter='全部状态',timer,active,page,answer,files=[],url,round=0
-const nav={home:['book','绘本书架'],audio:['headphones','原版听读'],liked:['heart','我的收藏'],history:['clock','阅读足迹']}
+const nav={home:['book','绘本书架'],audio:['headphones','听读书房'],liked:['heart','我的收藏'],history:['clock','阅读足迹']}
 const modal=$('#modal'),main=$('main')
 function save(){try{localStorage.setItem('forest-v1',JSON.stringify(state))}catch{toast('浏览器未能保存进度')}}
 function toast(msg){(modal.open?modal:document.body).append($('#toast'));$('#toast').textContent=msg;$('#toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('show'),2800)}
@@ -45,7 +45,7 @@ function render(){
  results()
 }
 function status(b){return state.done.includes(b.id)?'已读完':state.recent.includes(b.id)?'阅读中':'还没读'}
-function card(b){return `<article class="card"><button class="cover" data-a="open" data-id="${b.id}"><img src="art/${b.art}0.jpg" alt=""><span class="desc"><strong lang="en">${b.title}</strong><small>${b.zh}</small><span class="readIcon">${icon('book',21)}</span></span></button>${heart(b)}${status(b)==='还没读'?'':`<span class="ribbon">${status(b)}</span>`}</article>`}
+function card(b){return `<article class="card"><button class="cover" data-a="open" data-id="${b.id}"><img src="art/${b.art}0.jpg" alt=""><span class="desc"><strong lang="en">${b.title}</strong><small>${b.zh}</small><span class="readIcon">${icon(b.l===1||view==='audio'?'headphones':'book',21)}</span></span></button>${heart(b)}${status(b)==='还没读'?'':`<span class="ribbon">${status(b)}</span>`}</article>`}
 function row(b){return `<article class="row"><button data-a="open" data-id="${b.id}"><span class="tag">L${b.tag}</span><span><strong lang="en">${b.title}</strong><small>${b.zh} · ${b.pack}</small></span><small class="state">${status(b)!=='还没读'?status(b):files.includes(b.id)?'本机音频':b.free?'免费电子书':'伴读卡'}</small></button>${heart(b)}</article>`}
 const club='https://www.oxfordreadingclub.com/'
 const owlPage='https://www.oxfordowl.co.uk/for-home/library-page?series=Oxford+Reading+Tree&type=book&view=details'
@@ -53,11 +53,11 @@ const ext=(url,name)=>`<a class="link" href="${url}" target="_blank" rel="noopen
 function results(){
  let term=q.toLowerCase().trim(),section=view==='liked'?state.liked.map(find):view==='history'?state.recent.map(find):all
  const matches=section.filter(b=>b&&(term?(b.title+' '+b.zh+' '+(b.word||'')+' '+(b.pack||'')).toLowerCase().includes(term):view==='history'||view==='liked'||b.l===state.level)&&(filter==='全部状态'||filter===status(b)||filter==='免费书库'&&b.free||filter==='本机音频'&&files.includes(b.id)))
- const stories=matches.filter(b=>b.art&&view!=='audio'),o=matches.filter(b=>!b.art)
- $('#results').innerHTML=(view==='audio'?`<div class="source"><div><h3>跟着原版听故事</h3><p>在 Oxford Reading Club 中查找书名，选择 Listen Up。可能需要订阅。已有录音可按书名导入，仅保存在本机。</p></div><div class="actions">${ext(club,'官方听读')}<button class="soft" data-a="import">${icon('upload',18)} 导入录音</button></div></div>`:'')+
+ const stories=matches.filter(b=>b.art),o=matches.filter(b=>!b.art)
+ $('#results').innerHTML=(view==='audio'?`<div class="source"><div><h3>一起听故事</h3><p>${term?'搜书名，听故事或练习单词。':state.level===1?'打开原创绘本，点「连续听」播放自制英音。':state.level<=3?'点绘本里的绿色单词，听听怎么读。':'打开原创绘本，点「连续听」使用设备朗读。'}伴读卡可点读书名、重点词和例句。原版听读可能需要订阅。</p></div><div class="actions">${ext(club,'官方听读')}<button class="soft" data-a="import">${icon('upload',18)} 导入录音</button></div></div>`:'')+
  (term?`<p class="hint">全部级别 · 找到 ${stories.length+o.length} 本</p>`:'')+
  (stories.length?'<div class="grid">'+stories.map(card).join('')+'</div>':'')+
- (o.length?`<div class="subhead"><h3>原版伴读书目 <small>${o.length} 本</small></h3>${view==='home'?'<button data-a="audio">'+icon('headphones',19)+' 原版听读</button>':''}</div><p class="note">Biff, Chip and Kipper Stories · 点书名学单词，搭配原书阅读</p><div class="list">${o.map(row).join('')}</div>`:'')+
+ (o.length?`<div class="subhead"><h3>原版伴读书目 <small>${o.length} 本</small></h3>${view==='home'?'<button data-a="audio">'+icon('headphones',19)+' 听读书房</button>':''}</div><p class="note">Biff, Chip and Kipper Stories · 点书名学单词，搭配原书阅读</p><div class="list">${o.map(row).join('')}</div>`:'')+
  (!stories.length&&!o.length?`<div class="empty">${icon(view==='liked'?'heart':'book',44)}<h3>${term||filter!=='全部状态'?'没有找到符合条件的书':view==='liked'?'点一下爱心，把喜欢的书放在这里吧':'打开第一本故事，就会留下足迹啦'}</h3><button class="soft" data-a="${term||filter!=='全部状态'?'clear':'home'}">${term||filter!=='全部状态'?'清除筛选':'去书架选书'}</button></div>`:'')
 }
 function remember(b){state.recent=[b.id,...state.recent.filter(x=>x!==b.id)];save()}
@@ -81,7 +81,7 @@ function reader(){
  const [en,cn]=b.pages[page]
  const sentence=en.replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g,w=>b.words[w.toLowerCase()]?`<button class="word" data-a="word" data-id="${w.toLowerCase()}">${w}</button>`:w)
  show(`<div class="titlebar"><span class="tag">L${b.l}</span><div><strong>${b.title}</strong><small>原创绘本 · ${levels[b.l-1]}</small></div>${heart(b)}</div>
- <div class="spread"><img alt="${b.zh} 第 ${page+1} 页" src="art/${b.art}${page}.jpg"><div><div class="sentence ${b.l>4?'long':''}" lang="en">${sentence}</div><p class="cn" ${state.cn?'':'hidden'}>${cn}</p><p id="meaning" aria-live="polite">${sentence.includes('button')?'点绿色单词看意思':''}</p></div></div>
+ <div class="spread"><img alt="${b.zh} 第 ${page+1} 页" src="art/${b.art}${page}.jpg"><div><div class="sentence ${b.l>4?'long':''}" lang="en">${sentence}</div><p class="cn" ${state.cn?'':'hidden'}>${cn}</p><p id="meaning" aria-live="polite">${sentence.includes('button')?'点绿色单词听发音、看意思':''}</p>${narration(b)}</div></div>
  <div class="readerbar"><button data-a="cn" class="soft">${state.cn?'收起中文':'看中文'}</button><div class="actions"><button data-a="prev" ${page===0?'disabled':''}>上一页</button><b>${page+1} / 4</b><button class="primary" data-a="next">${page===3?'小挑战':'下一页'}</button></div></div>`,'reader')
 }
 const tasks=[
@@ -99,8 +99,8 @@ function companion(b){
  const key=b.l===1&&b.tag==='1+'?2:b.l
  show(`<div class="titlebar"><span class="tag">L${b.tag}</span>${b.pack}${heart(b)}</div><h2>${b.title}</h2><p>${b.zh} · 原版伴读卡</p>
  <div class="links">${ext(club,'官方听读')}${b.free?ext(owlPage+'&query='+encodeURIComponent(b.title),'Oxford Owl 电子书'):''}<button class="soft" data-a="oneImport">${icon('upload',17)} 导入录音</button></div>
- <div id="player"></div><p class="note">用书名在官方平台查找对应版本，可能需要登录或订阅。本站未内置原书和录音。</p>
- <div class="vocab"><strong>${b.word}</strong><button class="soft" data-a="reveal">看看词义</button></div>
+ <div id="player"></div><p class="note">用书名在官方平台查找对应版本，可能需要登录或订阅。本站未内置原书和出版社录音。</p>
+ <div class="saybar">${soundControl("sayTitle","听书名")}${soundControl("saySample","听例句")}<small>设备点读</small></div><div class="vocab"><strong>${soundControl("sayWord",b.word)}</strong><button class="soft" data-a="reveal">看看词义</button></div>
  <div class="practice"><small>原创例句</small><strong>${practice[originals.indexOf(b)]}</strong></div><div class="tasks">${tasks[key-1].map((s,i)=>'<p><b>'+['读前','读中','读后'][i]+'</b>'+s+'</p>').join('')}</div>
  <div class="actions"><button data-a="quiz" class="primary">单词挑战</button>${state.done.includes(b.id)?'<button data-a="undo">撤销读完</button>':''}</div>`,'companion')
  playLocal(b)
@@ -148,7 +148,7 @@ async function audioDB(method,...args){
  })
 }
 audioDB('getAllKeys').then(ids=>{files=ids;results()}).catch(()=>{})
-function release(){if(url){$('audio')?.pause();URL.revokeObjectURL(url);url=null}}
+function release(){stopVoice();if(url){$('audio')?.pause();URL.revokeObjectURL(url);url=null}}
 async function playLocal(b){
  const place=$('#player')
  try{
@@ -204,7 +204,11 @@ document.addEventListener('click',async e=>{
  case 'open':openBook(find(id));break
  case 'close':modal.close();break
  case 'cn':state.cn=!state.cn;save();$('.cn').hidden=!state.cn;btn.textContent=state.cn?'收起中文':'看中文';break
- case 'word':$('#meaning').textContent=btn.textContent+' · '+active.words[id];break
+ case 'listen':case 'chain':triggerSound(btn,a);break
+ case 'sayTitle':triggerSound(btn,a,active.title);break
+ case 'sayWord':triggerSound(btn,a,active.word);break
+ case 'saySample':triggerSound(btn,a,practice[originals.indexOf(active)]);break
+ case 'word':triggerSound(btn,a,btn.textContent);$('#meaning').textContent=btn.textContent+' · '+active.words[id];break
  case 'prev':if(page>0){page--;reader()}break
  case 'next':if(page<3){page++;reader()}else quiz();break
  case 'quiz':quiz();break
@@ -222,7 +226,8 @@ document.addEventListener('click',async e=>{
  case 'oneImport':importUI(active);break
  case 'import':importUI();break
  case 'remove':if(confirm('确定从本机移除这本书的录音？')){await audioDB('delete',active.id);files=files.filter(id=>id!==active.id);companion(active)}break
- case 'profile':show(`<h2>小读者设置</h2><p class="hint">已收藏 ${state.liked.length} 本 · 已获得 ${state.done.length} 颗星星</p><label><input type="checkbox" id="showcn" ${state.cn?'checked':''}> 阅读时显示中文翻译</label><p>进度、收藏与导入的录音仅保存在本机浏览器。</p><h3>家长指南</h3><p>每级有 4 本原创短篇。原版书目参考 Oxford Owl 2021 年阅读记录表，L1 包含 L1+。中文标题为自译。本站为独立伴读工具，未收录原版内页和录音。</p><div class="links">${ext('https://cdn.oxfordowl.co.uk/2021/02/09/12/22/37/63e0635a-4e71-4fb5-87ce-8c8dcf65bc7e/pupil_reading_record.pdf','分级书目来源')}${ext(owlPage,'Oxford Owl 书库')}</div>`,'companion')
+ case 'profile':show(`<h2>小读者设置</h2><p class="hint">已收藏 ${state.liked.length} 本 · 已获得 ${state.done.length} 颗星星</p><label><input type="checkbox" id="showcn" ${state.cn?'checked':''}> 阅读时显示中文翻译</label><label class="speed"><input type="checkbox" id="slow" ${state.slow?"checked":""}> 放慢朗读速度</label><p>L1 原创绘本使用自制英音，其他点读调用设备语音，优先使用英音。L2 和 L3 可点读重点词。进度、收藏与导入的录音仅保存在本机浏览器。</p><h3>家长指南</h3><p>每级有 4 本原创短篇。原版书目参考 Oxford Owl 2021 年阅读记录表，L1 包含 L1+。中文标题为自译。本站为独立伴读工具，未收录原版内页和出版社录音。</p><div class="links">${ext('https://cdn.oxfordowl.co.uk/2021/02/09/12/22/37/63e0635a-4e71-4fb5-87ce-8c8dcf65bc7e/pupil_reading_record.pdf','分级书目来源')}${ext(owlPage,'Oxford Owl 书库')}</div>`,'companion')
+ $('#slow').onchange=e=>{state.slow=e.target.checked;save()}
  $('#showcn').onchange=e=>{state.cn=e.target.checked;save()}
  }
 })
