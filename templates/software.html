@@ -9,9 +9,9 @@
 <meta property="og:image" content="https://melozhao.github.io/assets/software/zh_pocket.png">
 <link rel="canonical" href="https://melozhao.github.io/">
 <link rel="icon" href="assets/software/fold.svg">
-<link rel="stylesheet" href="assets/software/site.css?v=6">
-<script defer src="assets/software/site.js?v=6"></script>
-<script defer src="assets/software/protein.js?v=6"></script>
+<link rel="stylesheet" href="assets/software/site.css?v=7">
+<script defer src="assets/software/site.js?v=7"></script>
+<script defer src="assets/software/protein.js?v=7"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -197,26 +197,191 @@
     </article>
   </section>
 
-  <!-- Quick-Start Guide -->
+  <!-- Comprehensive Interactive Usage Guide -->
   <section class="wrap info" id="guide" data-reveal>
-    <span class="eyebrow" data-en="QUICK START">快速上手</span>
-    <h2 data-en="Guide">使用指南</h2>
-    <div class="pair">
+    <div class="headline">
       <div>
-        <h3>ComplexScope</h3>
-        <ol>
-          <li data-en="Open the bundled 1STP example or drag any PDB / mmCIF / GRO structure into the window.">打开内置 1STP 示例，或直接拖入任意 PDB / mmCIF / GRO 复合物结构。</li>
-          <li data-en="Switch between Pocket, Scientific, Minimal, Detailed and Classic 2D presets, drag residues or labels freely, and inspect the synced 3D pocket.">在 2D 相互作用图中一键切换 Pocket / Scientific / Minimal / Detailed / Classic 五套样式，自由拖拽残基与标签，并实时联动 3D 结合口袋。</li>
-          <li data-en="Load an XTC or multi-MODEL PDB trajectory to generate RMSD, RMSF, Rg, SASA and 2D FEL charts in the Preset Gallery.">导入 GROMACS XTC 或多帧 PDB 轨迹，一键生成 RMSD、RMSF、Rg、SASA 与 2D 自由能景观图并批量导出。</li>
-        </ol>
+        <span class="eyebrow" data-en="DOCUMENTATION &amp; WORKFLOWS">详细使用说明</span>
+        <h2 data-en="User Guide">使用指南</h2>
+        <p class="section-sub" data-en="Step-by-step guides for daily structural analysis, MD trajectories, remote HPC workflows, and AI Agent MCP integration.">涵盖日常蛋白-配体分析、MD 轨迹处理、远端 HPC 集群运维与 AI Agent MCP 接入的完整操作说明。</p>
       </div>
-      <div>
-        <h3>BreezeShell</h3>
-        <ol>
-          <li data-en="Import existing hosts from ~/.ssh/config automatically or add a new SSH profile with default directory.">自动读取 ~/.ssh/config 主机，或新建 SSH 连接并配置登录后默认进入的工作目录。</li>
-          <li data-en="Enable two-way Terminal ⇄ SFTP directory sync; click PDB, XVG or log files to preview or column-edit inline.">开启终端 ⇄ SFTP 目录双向同步；单击远端 PDB、XVG 或日志即可直接 3D 预览、出图或竖列编辑。</li>
-          <li data-en="Open the SGE queue panel to monitor running/queued jobs, watch completion status and configure SMTP alerts.">在部署了 SGE 的计算节点上打开队列监控，按用户筛选作业、盯住完工并自动发送通知。</li>
-        </ol>
+      <div class="guide-tabs glass" role="tablist" aria-label="使用说明切换">
+        <button type="button" role="tab" aria-selected="true" data-guide-tab="complex">ComplexScope</button>
+        <button type="button" role="tab" aria-selected="false" data-guide-tab="breeze">BreezeShell</button>
+        <button type="button" role="tab" aria-selected="false" data-guide-tab="mcp" data-en="CLI &amp; MCP">CLI 与 MCP</button>
+      </div>
+    </div>
+
+    <!-- Panel 1: ComplexScope Detailed Guide -->
+    <div class="guide-panel" data-guide-panel="complex">
+      <div class="guide-grid">
+        <article class="guide-card">
+          <span class="step-tag">01</span>
+          <h3 data-en="Load Structures &amp; Cutoffs">载入结构与相互作用阈值</h3>
+          <ul>
+            <li data-en="Drag any .pdb, .mmcif or .gro file directly into the window, or click Demo 1STP / 12-Frame Demo in the left sidebar to explore immediately.">直接拖入任意 <code>.pdb</code> / <code>.mmcif</code> / <code>.gro</code> 文件，或点击左侧「示例 1STP」「12 帧轨迹示例」即刻上手。</li>
+            <li data-en="Ligands (heavy atoms ≥ 4) and surrounding pocket residues are detected automatically; switch active ligands with one click when multiple cofactors exist.">自动识别配体（重原子数 ≥ 4）与结合口袋残基；含多配体或辅因子时可在左侧一键切换分析对象。</li>
+            <li data-en="Click the top-right Settings icon to adjust cutoffs (H-bond, hydrophobic window, salt bridge, π–π, π–cation, halogen, metal coordination) or reset defaults anytime.">点击右上角设置按钮可自定义氢键、疏水区间、盐桥、π-π、π-阳离子、卤键与金属配位距离阈值，随时一键恢复默认。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <span class="step-tag">02</span>
+          <h3 data-en="2D Interaction Map &amp; 5 Presets">原创 2D 相互作用图与 5 套预设</h3>
+          <ul>
+            <li data-en="Switch presets in the 2D toolbar: Pocket (teardrops + multi-color pocket ribbon + peptide backbone), Scientific (real 20-AA sidechains + ribbon), Minimal, Detailed, and Classic.">在 2D 顶栏一键切换 5 套样式：<b>Pocket</b>（理化水滴 + 渐变口袋彩带 + 肽链黑线）、<b>Scientific</b>（真实 20 氨基酸侧链 + 彩带）、<b>Minimal</b>、<b>Detailed</b> 与传统 <b>Classic</b>。</li>
+            <li data-en="Drag any residue node or individual distance/name label directly on the canvas; use Undo or Reset Layout if needed, and click any residue to sync-focus in 3D.">任意残基与文字标签均可直接拖拽微调，支持撤销与一键恢复默认布局；单击残基即可同步高亮并聚焦右侧 3D 结合口袋。</li>
+            <li data-en="Open Style &amp; Legend to customize fonts, bond widths, colors per interaction type, pocket ribbon / backbone chain / solvent halo toggles, legend position, and save or import/export JSON presets.">展开「样式与图例」可四分页精细调节字体字号、键宽、配色、口袋彩带/主链黑线/溶剂暴露开关、图例位置与透明背景导出，并支持保存与导入/导出 JSON 预设。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <span class="step-tag">03</span>
+          <h3 data-en="3D Binding Pocket, Surfaces &amp; PyMOL CMD">3D 结合口袋、表面与 PyMOL 命令</h3>
+          <ul>
+            <li data-en="3D Pocket mode highlights the ligand stick and pocket sidechains inside a translucent protein cartoon backdrop, with dashed contacts synced to your active 2D colors."><b>3D 相互作用</b>模式默认保留全蛋白半透明浅灰 Cartoon 衬底，突出显示配体 Stick 与口袋侧链，虚线配色与 2D 实时同步。</li>
+            <li data-en="Click Labels or Dist in the 3D toolbar (or open Legend &amp; Fonts) to toggle 3D residue labels, distances, dashes and legend; switch Cartoon, Surface, Electrostatic, Hydrophobicity, Tunnels or B-Factor with one click.">点击 3D 工具栏<b>标签</b> / <b>距离</b>按钮（或在「图例与字体」中）可随时隐藏/显示 3D 标签、距离与虚线；一键切换 Cartoon、分子表面、静电势表面、亲疏水表面、底物通道与 B 因子。</li>
+            <li data-en="Use the bottom CMD&gt; bar with familiar PyMOL syntax: zoom ligand, hide labels, show labels, hide distances, hide dashes, bg white / dark, show surface, color ss.">底部 <code>CMD&gt;</code> 命令栏支持常用 PyMOL 指令：<code>zoom ligand</code>、<code>hide labels</code>、<code>hide distances</code>、<code>hide dashes</code>、<code>bg white</code>、<code>show surface</code> 等。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <span class="step-tag">04</span>
+          <h3 data-en="Statistics, Preset Gallery &amp; Export">统计面板、预设图库与科研导出</h3>
+          <ul>
+            <li data-en="Switch to Statistics to inspect empirical ΔG/Kd decomposition, buried surface area (ΔSASA/BSA), top pocket contributors, and contact distance histograms.">切换至「相互数据统计」查看经验结合自由能分解（ΔG / Kd）、结合口袋埋藏表面积（ΔSASA / BSA）、残基接触排行与距离分布。</li>
+            <li data-en="Preset Gallery unifies all generated figures (2D map, DSSP, Ramachandran, B-Factor, substrate tunnels, Cα contact map, 3D snapshots, MD plots) with one-click batch folder export.">「预设图库」集中展示 2D 图、DSSP、拉氏图、B 因子、底物通道半径、Cα 热图、3D 快照与 MD 曲线，支持单张或一键批量导出全部图件。</li>
+            <li data-en="All publication plots default to pure flat white (#FFFFFF) without chart gridlines; export editable vector SVG, 300 DPI PNG, or send directly to local Origin (.opju).">所有科研图表默认纯白底（<code>#FFFFFF</code>）、无网格线；支持导出可编辑矢量 <b>SVG</b>、<b>300 DPI PNG</b>，也可直接对接本机 Origin 生成可编辑 <code>.opju</code> 工程。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <span class="step-tag">05</span>
+          <h3 data-en="GROMACS XTC Trajectories &amp; 2D FEL">GROMACS 轨迹分析与 2D 自由能景观</h3>
+          <ul>
+            <li data-en="Load the matching topology (.gro or .pdb) first, then open or drag the .xtc trajectory (multi-MODEL .pdb trajectories can be loaded directly).">分析 <code>.xtc</code> 轨迹时先打开配套的 <code>.gro</code> / <code>.pdb</code> 拓扑结构，再拖入或打开 <code>.xtc</code>（多 <code>MODEL</code> 的 <code>.pdb</code> 轨迹可直接拖入）。</li>
+            <li data-en="Pure-Rust analytics computes backbone RMSD, per-residue RMSF, Rg, SASA, ligand–pocket COM distance, H-bond evolution, RDF, contact occupancy and 2D FEL (RMSD vs Rg) with configurable stride.">纯 Rust 后端原生计算骨架 RMSD、逐残基 RMSF、Rg、SASA、配体-口袋质心距离、氢键演化、RDF、接触占有率与 2D FEL（RMSD vs Rg），支持自定义抽帧步长。</li>
+            <li data-en="Play/scrub frames smoothly inside the 3D viewport and jump straight to the FEL global minimum conformation frame with one click.">在 3D 视图内可直接播放/拖动轨迹帧，并支持一键跳转至 2D FEL 全局能量最低构象帧进行特写抓拍。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <span class="step-tag">06</span>
+          <h3 data-en="Workspace Layout &amp; Preferences">布局视图、双语与本机联动</h3>
+          <ul>
+            <li data-en="Switch Split / 2D / 3D layouts from the top-right bar, collapse the left sidebar for maximum canvas space, and toggle Chinese / English or Light / Dark / System themes globally.">右上角可快速切换「并排 / 2D / 3D」视图并折叠左侧栏，支持全局中英文切换与浅色/深色/跟随系统主题。</li>
+            <li data-en="Save named 3D camera viewpoints per structure and click Save to Gallery to archive high-res 3D snapshots with synced legends.">支持为同一结构保存多个命名 3D 视角书签，点击「存图库」即可把带色标/图例的高清 3D 画面归档至预设图库。</li>
+            <li data-en="Click the external-launch icon in the 3D toolbar to open the active structure (and current trajectory frame) directly in local PyMOL if installed.">若本机已安装 PyMOL，点击 3D 工具栏外链按钮即可将当前结构或当前轨迹帧直接送入 PyMOL 进一步精修。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <!-- Panel 2: BreezeShell Detailed Guide -->
+    <div class="guide-panel" data-guide-panel="breeze" hidden>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <span class="step-tag">01</span>
+          <h3 data-en="SSH Hosts &amp; Quick Connect">主机管理与免密快速连接</h3>
+          <ul>
+            <li data-en="Automatically reads existing hosts from ~/.ssh/config on startup; click + in the left sidebar to add new SSH profiles with key or password authentication.">启动后自动读取本机 <code>~/.ssh/config</code> 中的主机列表；点击左侧 <code>+</code> 可新增连接配置，支持私钥与密码（Windows DPAPI 本地加密存储）。</li>
+            <li data-en="Configure a default startup directory or custom init command per host so every connection lands directly in your project folder.">每个主机均可预设登录后自动进入的默认工作目录（如 <code>/data1/project</code>）与初始化命令，打开即就位。</li>
+            <li data-en="Open multiple hosts as tabs or split panes side by side without blocking each other.">支持多标签页与左右分屏同时操作多台计算节点，所有连接完全异步不互卡。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <span class="step-tag">02</span>
+          <h3 data-en="Two-Way Terminal ⇄ SFTP Sync">终端 ⇄ SFTP 双向同步与拖拽传文件</h3>
+          <ul>
+            <li data-en="Toggle the chain-link sync icon in the SFTP bar: running cd in the terminal updates SFTP immediately, and navigating folders in SFTP runs cd in the terminal.">点击 SFTP 栏的同步图标即可开启双向联动：终端执行 <code>cd</code> 时 SFTP 自动跟随切换，在 SFTP 进出目录时终端同步跳转路径。</li>
+            <li data-en="Drag local files straight into the SFTP list to upload, or drag remote files out to your desktop/folder to download; sort files by Name or Modified Time from the header row.">支持本机与服务器直接双向拖拽上传/下载；顶栏支持按名称或修改时间排序，并内置快速过滤、新建文件夹、重命名、删除与 <code>chmod</code> 权限修改。</li>
+            <li data-en="Pin frequently used remote paths as bookmarks for one-click jumping across deep cluster directory trees.">常用计算目录可一键收藏为书签，深层目录秒切直达。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <span class="step-tag">03</span>
+          <h3 data-en="Inline 3D Structure, XVG Plots &amp; Column Editor">远端 3D 预览、XVG 绘图与竖列编辑</h3>
+          <ul>
+            <li data-en="Click remote .pdb, .cif or .gro files to preview 3D structures inline (with sequence selection and PyMOL-like coloring) without downloading manually.">单击远端 <code>.pdb</code> / <code>.cif</code> / <code>.gro</code> 即可在线 3D 预览结构（支持序列选择残基与样式着色），无需手动下载再打开外部软件。</li>
+            <li data-en="Select one or multiple .xvg / .dat / .csv files (e.g. multiple RMSD replicates) to overlay publication-ready curves on one flat-white plot and export PNG/SVG.">选中单个或多个 <code>.xvg</code> / <code>.dat</code> / <code>.csv</code> 文件（如多组平行 RMSD），即可在同图叠加绘制纯白底科研曲线并导出 PNG / SVG。</li>
+            <li data-en="Switch any text, script, MDP or log file into Text Edit mode with virtualized 100k-line scrolling, Alt/column block selection with auto-scroll, and macro recording.">文本编辑模式采用十万行级虚拟滚动不卡顿，支持类似 Notepad++/UltraEdit 的竖列块选（拖动至窗口边缘自动滚动）与宏录制回放。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <span class="step-tag">04</span>
+          <h3 data-en="SGE Queue Monitor &amp; Email Alerts">SGE 队列实时监控与完工通知</h3>
+          <ul>
+            <li data-en="Preloads qstat automatically in the background upon connecting so opening the SGE panel shows cluster status immediately with zero lag.">连接服务器后后台自动预加载 <code>qstat</code>，打开 SGE 监控面板秒开即看，不再等待阻塞。</li>
+            <li data-en="Displays clear readable states (Running / Queued / Error / Hold) instead of raw codes, with a one-click toggle to filter only your own jobs.">用清晰文字展示「运行中 / 排队中 / 异常 / 挂起」状态，支持一键勾选仅看当前用户作业与按队列汇总负载。</li>
+            <li data-en="Click Watch on any long MD or QM job and configure SMTP (QQ Mail / Exmail / custom SMTP) to receive desktop and email alerts the moment it finishes.">对长跑 MD 或量化任务点击盯住完工，配置 SMTP 邮箱后任务结束自动发送桌面弹窗与邮件提醒。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <span class="step-tag">05</span>
+          <h3 data-en="Custom Snippets &amp; Multi-Pane Broadcast">常用命令库与多终端广播</h3>
+          <ul>
+            <li data-en="Organize frequently used commands (qstat, nvidia-smi, disk checks, tail logs) into categories in the left panel and customize, edit or add your own snippets.">左侧常用命令栏按类别管理高频命令（队列查看、GPU 显存、磁盘空间、日志追踪等），支持自由增删改与一键发送执行。</li>
+            <li data-en="Enable Broadcast mode from the top toolbar to send identical input simultaneously to all open split/tab terminals—ideal for checking multiple nodes at once.">开启顶栏「广播」开关后，输入一次命令即可同步分发至多个打开的终端会话，适合同时检查或部署多台计算节点。</li>
+            <li data-en="Press Ctrl+K anywhere to open the global Command Palette to jump between hosts, bookmarks, snippets and view actions.">任意界面按 <code>Ctrl+K</code> 呼出全局命令面板，键盘直达主机、书签与常用操作。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <span class="step-tag">06</span>
+          <h3 data-en="Port Forwarding &amp; Theme Settings">端口转发、双语与主题设置</h3>
+          <ul>
+            <li data-en="Use Port Forwarding to map remote cluster web apps (JupyterLab, TensorBoard, Mol* servers) securely over SSH to your local 127.0.0.1 browser port.">通过「端口转发」可将远端服务器上的 JupyterLab、TensorBoard 等 Web 服务经 SSH 加密隧道安全映射到本机 <code>127.0.0.1</code> 浏览器直接访问。</li>
+            <li data-en="Switch Light / Dark / Follow System restrained glass themes and global Chinese / English UI from the top bar.">顶栏一键切换白天 / 深夜 / 跟随系统微玻璃主题与全局中英文界面。</li>
+            <li data-en="Open Settings to view built-in MCP setup snippets and one-click copy JSON for any MCP-compatible AI coding agent.">在「设置」中可直接查看内置单程序 MCP 接入配置并一键复制到任意 AI Agent 客户端。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <!-- Panel 3: CLI & MCP Integration -->
+    <div class="guide-panel" data-guide-panel="mcp" hidden>
+      <div class="guide-grid guide-grid-2">
+        <article class="guide-card">
+          <span class="step-tag">CLI</span>
+          <h3 data-en="Single-Binary Command Line Interface">单程序内置命令行（零额外依赖）</h3>
+          <p class="guide-note" data-en="Both apps ship GUI, CLI and MCP inside the exact same .exe—no extra Python environment or sidecar binary needed.">两款软件均将 GUI、CLI 与 MCP Server 集成在同一个主程序 <code>.exe</code> 内，安装后可直接从终端或脚本调用：</p>
+          <pre class="code-box"><button type="button" class="copy-btn" data-copy-target="cli-code" data-en="Copy">复制</button><code id="cli-code"># 检查版本与环境
+ComplexScope.exe --version
+BreezeShell.exe --version
+
+# 以标准 stdio JSON-RPC 模式启动 MCP Server
+ComplexScope.exe mcp
+BreezeShell.exe mcp</code></pre>
+          <ul>
+            <li data-en="ComplexScope MCP tools: inspect_structure, interaction_map, analyze_xtc, export_frame."><b>ComplexScope 内置 4 项 MCP 工具</b>：<code>inspect_structure</code>（结构体检）、<code>interaction_map</code>（2D 相互作用分析与出图）、<code>analyze_xtc</code>（轨迹指标计算）、<code>export_frame</code>（导出指定构象帧）。</li>
+            <li data-en="BreezeShell MCP tools: list hosts, run remote commands, SFTP list/read/transfer, and SGE queue inspection."><b>BreezeShell 内置 12 项 MCP 工具</b>：主机查询、安全远端命令执行、SFTP 目录读写传输与 SGE 作业状态查询。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <span class="step-tag">MCP</span>
+          <h3 data-en="Connect to Any MCP AI Agent">接入任意支持 MCP 的 AI Agent</h3>
+          <p class="guide-note" data-en="Paste into your client's mcp_config.json (Antigravity, Claude Desktop, Cursor, Windsurf, Codex, etc.) and replace the executable paths with your actual install directory:">将下方片段加入您的 Agent 配置文件（如 Antigravity <code>mcp_config.json</code>、Claude Desktop、Cursor、Codex 等），并将路径替换为您本机的实际安装位置：</p>
+          <pre class="code-box"><button type="button" class="copy-btn" data-copy-target="mcp-code" data-en="Copy">复制</button><code id="mcp-code">{
+  "mcpServers": {
+    "complexscope": {
+      "command": "C:\\Program Files\\ComplexScope\\ComplexScope.exe",
+      "args": ["mcp"]
+    },
+    "breezeshell": {
+      "command": "C:\\Program Files\\BreezeShell\\BreezeShell.exe",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+          <ul>
+            <li data-en="Works completely offline over local stdio—your private structures, trajectories and SSH credentials never leave your machine.">完全基于本地 <code>stdio</code> 通信运行，您的未公开蛋白结构、模拟轨迹与 SSH 凭据均留在本地，不会上传第三方云端。</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>

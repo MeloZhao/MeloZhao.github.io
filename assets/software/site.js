@@ -1,7 +1,7 @@
 const byId = id => document.getElementById(id);
 const lang = byId("lang"), dialog = byId("lightbox");
 const labels = [...document.querySelectorAll("[data-en]")];
-labels.forEach(el => { el.dataset.zh = el.textContent; });
+labels.forEach(el => { el.dataset.zh = el.innerHTML; });
 
 let english = !navigator.language.toLowerCase().startsWith("zh");
 try {
@@ -221,7 +221,16 @@ function renderStudio(index, animate = true) {
 function applyLanguage() {
   document.documentElement.lang = english ? "en" : "zh-CN";
   document.title = english ? "ComplexScope & BreezeShell" : "ComplexScope 和 BreezeShell";
-  labels.forEach(el => { el.textContent = english ? el.dataset.en : el.dataset.zh; });
+  labels.forEach(el => {
+    if (english) el.textContent = el.dataset.en;
+    else el.innerHTML = el.dataset.zh;
+  });
+  const cliCode = byId("cli-code");
+  if (cliCode) {
+    cliCode.textContent = english
+      ? "# Check version & runtime\nComplexScope.exe --version\nBreezeShell.exe --version\n\n# Start MCP Server over stdio JSON-RPC\nComplexScope.exe mcp\nBreezeShell.exe mcp"
+      : "# 检查版本与环境\nComplexScope.exe --version\nBreezeShell.exe --version\n\n# 以标准 stdio JSON-RPC 模式启动 MCP Server\nComplexScope.exe mcp\nBreezeShell.exe mcp";
+  }
   lang.textContent = english ? "中文" : "EN";
   lang.setAttribute("aria-label", english ? "切换至中文" : "Switch to English");
   byId("close").setAttribute("aria-label", english ? "Close" : "关闭");
@@ -287,6 +296,32 @@ if (studioZoom) {
 
 byId("close").onclick = () => dialog.close();
 dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+
+// Interactive Guide Tabs (ComplexScope / BreezeShell / CLI & MCP) + Copy Code Buttons
+for (const btn of document.querySelectorAll("[data-guide-tab]")) {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.guideTab;
+    for (const b of document.querySelectorAll("[data-guide-tab]")) {
+      b.setAttribute("aria-selected", String(b.dataset.guideTab === target));
+    }
+    for (const panel of document.querySelectorAll("[data-guide-panel]")) {
+      panel.hidden = panel.dataset.guidePanel !== target;
+    }
+  });
+}
+
+for (const cbtn of document.querySelectorAll("[data-copy-target]")) {
+  cbtn.addEventListener("click", async () => {
+    const el = byId(cbtn.dataset.copyTarget);
+    if (!el) return;
+    try {
+      await navigator.clipboard.writeText(el.textContent || "");
+      const prev = cbtn.textContent;
+      cbtn.textContent = english ? "Copied ✓" : "已复制 ✓";
+      setTimeout(() => { cbtn.textContent = prev; }, 1600);
+    } catch {}
+  });
+}
 
 applyLanguage();
 lang.hidden = false;

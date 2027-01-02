@@ -298,7 +298,50 @@ p,small{color:var(--soft)}
 
 /* Info Sections (Guide, Changelog, Feedback) */
 .info{padding-block:58px;border-top:1px solid var(--line)}
-.section-sub{margin-top:10px;max-width:44em;font-size:15.5px}
+.section-sub{margin-top:10px;max-width:46em;font-size:15.5px}
+
+.guide-tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;font-size:14px;font-weight:600}
+.guide-tabs button{padding:8px 16px;border-radius:999px;color:var(--ink);min-height:36px}
+.guide-tabs button:hover{color:var(--blue);background:rgba(0,47,167,.06)}
+.guide-tabs button[aria-selected="true"]{background:var(--blue);color:white}
+
+.guide-panel{margin-top:26px}
+.guide-panel[hidden]{display:none}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.guide-grid-2{grid-template-columns:repeat(2,1fr)}
+.guide-card{
+  position:relative;padding:24px 24px 22px;border-radius:22px;background:white;
+  border:1px solid var(--line);box-shadow:0 10px 26px rgba(12,44,128,.045);
+  display:flex;flex-direction:column;gap:10px;
+}
+.step-tag{
+  display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;
+  padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.08em;
+  background:rgba(0,47,167,.08);color:var(--blue);
+}
+.guide-card h3{font-size:18px;line-height:1.3;margin:0}
+.guide-note{font-size:14px;color:var(--soft);margin:0;line-height:1.65}
+.guide-card ul{list-style:none;padding:0;margin:2px 0 0;display:grid;gap:9px;color:var(--soft);font-size:14px;line-height:1.65}
+.guide-card li{position:relative;padding-left:15px}
+.guide-card li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.guide-card b{color:var(--ink);font-weight:650}
+.guide-card code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;
+  background:#eef3fc;color:#082475;padding:1px 6px;border-radius:5px;
+}
+.code-box{
+  position:relative;margin:4px 0;padding:14px 16px;border-radius:14px;
+  background:#07173c;color:#dbe9ff;overflow-x:auto;font-size:12.5px;line-height:1.6;
+  border:1px solid rgba(255,255,255,.1);
+}
+.code-box code{background:none;color:inherit;padding:0;font-size:inherit}
+.copy-btn{
+  position:absolute;top:10px;right:10px;padding:4px 10px;min-height:26px;border-radius:7px;
+  font-size:11.5px;font-weight:600;color:#d6e6ff;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.16);
+}
+.copy-btn:hover{background:var(--mint);color:#041233;border-color:transparent}
+
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
 .pair>div{
   padding:28px 30px;border-radius:22px;background:white;
@@ -359,6 +402,7 @@ dialog::backdrop{background:rgba(3,14,42,.74);backdrop-filter:blur(10px)}
   .wrap{width:92%}
   .lead{grid-template-columns:46% 54%}
   .studio-grid{grid-template-columns:1fr;gap:24px}
+  .guide-grid{grid-template-columns:repeat(2,1fr)}
   .rail a{padding:9px;gap:10px}
   .rail img{width:38%}
   .specs{grid-template-columns:1fr 1fr}
@@ -367,7 +411,7 @@ dialog::backdrop{background:rgba(3,14,42,.74);backdrop-filter:blur(10px)}
   .bar{min-height:60px;padding:6px 0;flex-wrap:wrap;justify-content:space-between}
   nav{gap:14px;font-size:13.5px;overflow-x:auto}
   .cover{padding:96px 0 24px}
-  .lead,.product-card,.pair,.release{grid-template-columns:1fr;gap:20px}
+  .lead,.product-card,.pair,.release,.guide-grid,.guide-grid-2{grid-template-columns:1fr;gap:20px}
   .intro{text-align:center}
   .intro p{margin-inline:auto}
   .intro .actions{justify-content:center}
