@@ -16,7 +16,7 @@ ComplexScope 与 BreezeShell 官网，保留个人主页和博客。
 ├── build.py                  # 静态站点生成器
 ├── posts/                    # 文章源文件（Markdown）
 │   └── xxx.md
-├── templates/                # software.html 为软件官网模板
+├── templates/                # software.html 为软件官网模板，personal.html 为个人主页模板
 ├── assets/
 │   ├── css/style.css         # 全部样式（设计系统在文件顶部变量区）
 │   ├── fonts/                # 自托管字体（Instrument Serif / JetBrains Mono）
@@ -146,4 +146,4 @@ GitHub Pages → Settings → Pages → Source 选 `Deploy from a branch`，
 
 ## 软件更新
 
-在 downloads/ 中放入公开的 Windows x64 安装包，在 templates/software.html 同步版本、下载链接、包大小和 SHA-256。运行 python build.py 生成首页。样式、脚本和示例图在 assets/software/。
+在 downloads/ 中放入公开的 Windows x64 安装包，在 templates/software.html 同步版本、下载链接和包大小。运行 python build.py 生成首页。样式、脚本和示例图在 assets/software/。

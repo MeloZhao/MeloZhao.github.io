@@ -444,39 +444,8 @@ def post_row(p, prefix=""):
 
 def build_index(posts):
     rows = "".join(post_row(p) for p in posts[:4])
-    body = """
-<main class="front">
-  <div class="vista">
-    <div class="wrap intro">
-      <h1>Melo <i>Zhao</i><span class="seal" aria-hidden="true">赵</span></h1>
-      <p>写代码，做计算。这里放文章和做过的工具。</p>
-      <div class="contacts">
-       <a href="https://github.com/MeloZhao" target="_blank" rel="noopener">
-         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.69 2.58 1.2 3.2.92.1-.71.38-1.2.69-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.18 1.14-2.95-.12-.28-.5-1.4.1-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.11-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.44.4.34.75 1 .75 2.02v3.03c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>
-         GitHub</a>
-       <a href="feed.xml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="19" r="1.3" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>RSS 订阅</a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap">
-    <section id="projects">
-     <h2>个人项目 <em>Projects</em></h2>
-     <div class="projects">
-       <a href="maoxuan/" class="work ink">
-         <span class="work-title">毛泽东选集</span><span>在线阅读 · 沉浸模式</span>
-       </a>
-       <a href="reading-tree/" class="work tree">
-         <span class="work-title">牛津树乐园</span><span>英语绘本 · L1–L9 分级阅读</span>
-       </a>
-     </div>
-    </section>
-    <section class="writing">
-      <div class="headline"><h2>最新文章 <em>Writing</em></h2><a href="blog/index.html">全部文章</a></div>
-      %s
-    </section>
-  </div>
-</main>""" % rows
-    return page_shell(SITE["name"], "Melo Zhao 的博客与个人项目。", body, "", "index.html")
+    template = (ROOT / "templates/personal.html").read_text(encoding="utf-8")
+    return template.replace("{{hits}}", search_items("")).replace("{{rows}}", rows)
 
 
 def build_blog_index(posts):

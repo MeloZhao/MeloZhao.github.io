@@ -9,60 +9,39 @@
 <meta property="og:image" content="https://melozhao.github.io/assets/software/zh_pocket.png">
 <link rel="canonical" href="https://melozhao.github.io/">
 <link rel="icon" href="assets/software/m.svg">
-<link rel="stylesheet" href="assets/software/site.css">
-<script defer src="assets/software/site.js"></script>
+<link rel="stylesheet" href="assets/software/site.css?v=3">
+<script defer src="assets/software/site.js?v=3"></script>
+<script defer src="assets/software/glass.js?v=3"></script>
 </head>
-<body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol></svg>
-<header><div class="wrap nav">
-<a class="brand" href="./"><img src="assets/software/m.svg" alt="" width="30" height="30">Melo</a>
-<nav><a href="#projects" data-en="Software">软件</a><a href="#install" data-en="Installation">安装说明</a><a href="blog/index.html" data-en="Blog">博客</a><a href="personal.html" data-en="Personal">个人主页</a></nav>
-<div class="tools"><button id="lang" type="button" aria-label="Switch to English" hidden>EN</button><a class="git" href="https://github.com/MeloZhao">GitHub ↗</a></div>
-</div></header>
-<main>
-<section class="hero"><div class="wrap stage">
-<div class="intro">
-<div class="eyebrow"><i></i> MELO &nbsp;/&nbsp; SCIENTIFIC SOFTWARE</div>
-<h1><span data-en="Explore molecules.">看清分子结构，</span><br><em data-en="Track your jobs.">掌握计算进度。</em></h1>
-<p data-en="Two Windows apps for molecular analysis and remote computing.">用 Windows 桌面工具分析分子结构、管理远程作业。</p>
-<a class="primary" href="#projects"><span data-en="Choose your app">选择软件下载</span><svg><use href="#down"/></svg></a>
-</div>
-<div class="art" aria-hidden="true">
-<div class="orbit"></div><div class="orbit second"></div>
-<img src="assets/software/ribbon.png" alt="" class="protein" fetchpriority="high">
-<span class="caption">1STP &nbsp; / &nbsp; CARTOON</span>
-<div class="terminal"><div><b></b><b></b><b></b><span>BreezeShell · Demo</span></div>
-<code><strong>melo@cluster</strong> ~/md<br><strong>❯</strong> qstat -u melo<br><small>JOB ID &nbsp; NAME &nbsp; &nbsp; &nbsp; &nbsp; STATE</small><br> 4867 &nbsp; &nbsp; md_run &nbsp; &nbsp; &nbsp; <strong>Running</strong><br> 4868 &nbsp; &nbsp; analysis &nbsp; &nbsp; <mark>Queued</mark><br><strong>❯</strong> <i></i></code></div>
-</div></div></section>
-<section class="wrap products" id="projects">
-<div class="row"><h2 data-en="Downloads">软件下载</h2><small>WINDOWS &nbsp; / &nbsp; x64</small></div>
-<div class="cards">
+<body><svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol></svg>
+<a href="#main" class="skip" data-en="Skip to content">跳至正文</a>
+<header class="wrap glass"><a class="brand" href="./"><img src="assets/software/m.svg" alt="" width="30" height="30">Melo</a>
+<nav><a href="./" aria-current="page" data-en="Software">软件</a><a href="personal.html" data-en="Personal">个人主页</a><a href="blog/index.html" data-en="Blog">博客</a><a href="about.html" data-en="About">关于</a></nav><div class="tools"><button id="lang" hidden>EN</button><a class="git" href="https://github.com/MeloZhao">GitHub ↗</a></div></header>
+<main id="main">
+<section class="wrap hero">
+<div class="intro"><div class="kicker">Melo Software</div>
+<h1><span data-en="Molecular analysis">分子分析</span><br><em data-en="Remote computing">远程计算</em></h1>
+<p data-en="Explore a binding pocket or follow a job on your cluster, right from your Windows desktop.">从观察蛋白质结合口袋，到跟踪集群作业进度。</p>
+<div class="actions"><a class="primary" href="#projects"><svg><use href="#down"/></svg><span data-en="Downloads">下载软件</span></a><small>Windows x64</small></div></div><div class="art">
+<canvas width="1320" height="1100" aria-hidden="true"></canvas>
+<a class="float glass" href="#complexscope"><img src="assets/software/complex.png" alt="">ComplexScope<span aria-hidden="true">↗</span></a><a class="float glass" href="#breezeshell"><img src="assets/software/breeze.png" alt="">BreezeShell<span aria-hidden="true">↗</span></a>
+</div></section>
+<section class="wrap" id="projects">
+<div class="headline"><h2 data-en="Downloads">软件下载</h2><div class="switch glass"><a href="#complexscope">ComplexScope</a><a href="#breezeshell">BreezeShell</a></div></div>
 <article id="complexscope">
-<div class="name"><img src="assets/software/complex.png" alt=""><h3>ComplexScope</h3><small>v2.5.4</small></div>
+<div class="description"><div class="name"><img src="assets/software/complex.png" alt=""><h3>ComplexScope</h3><small>v2.5.4</small></div>
 <p data-en="Inspect protein–ligand contacts in 2D and 3D. Load trajectories to plot RMSD, PCA and free energy landscapes.">联动查看蛋白质与配体的 2D、3D 相互作用，导入轨迹绘制 RMSD、主成分分析图和自由能景观图。</p>
 <div class="tags"><span>PDB / mmCIF</span><span>GRO / XTC</span><span>SVG / PNG</span></div>
-<div class="actions"><a class="primary" href="downloads/ComplexScope_2.5.4_x64-setup.exe" download><svg><use href="#down"/></svg><span data-en="Download">下载安装包</span><small>4.66 MiB</small></a><a class="more" href="assets/software/zh_pocket.png" data-preview="complex"><span data-en="Preview">查看界面</span><svg><use href="#arrow"/></svg></a></div>
+<div class="actions"><a class="primary" href="downloads/ComplexScope_2.5.4_x64-setup.exe" download><svg><use href="#down"/></svg><span data-en="Download">下载安装包</span><small>4.66 MiB</small></a></div></div>
+<a class="screen" href="assets/software/zh_pocket.png" data-preview="complex"><img src="assets/software/zh_pocket.png" alt=""><span class="glass" data-en="View screenshots ↗">查看界面 ↗</span></a>
 </article>
 <article id="breezeshell">
-<div class="name"><img src="assets/software/breeze.png" alt=""><h3>BreezeShell</h3><small>v1.0.6</small></div>
+<div class="description"><div class="name"><img src="assets/software/breeze.png" alt=""><h3>BreezeShell</h3><small>v1.0.6</small></div>
 <p data-en="Keep SSH and SFTP in sync. Monitor SGE tasks, open job logs and preview molecular structures without leaving the workspace.">在一个窗口同步 SSH 终端与 SFTP 目录，监控 SGE 子任务，查看日志、预览分子结构和绘制数据曲线。</p>
 <div class="tags"><span>SSH / SFTP</span><span>SGE</span><span>CLI / MCP</span></div>
-<div class="actions"><a class="primary" href="downloads/BreezeShell_1.0.6_x64-setup.exe" download><svg><use href="#down"/></svg><span data-en="Download">下载安装包</span><small>9.51 MiB</small></a><a class="more" href="assets/software/zh_sge.png" data-preview="breeze"><span data-en="Preview">查看界面</span><svg><use href="#arrow"/></svg></a></div>
+<div class="actions"><a class="primary" href="downloads/BreezeShell_1.0.6_x64-setup.exe" download><svg><use href="#down"/></svg><span data-en="Download">下载安装包</span><small>9.51 MiB</small></a></div></div>
+<a class="screen" href="assets/software/zh_sge.png" data-preview="breeze"><img src="assets/software/zh_sge.png" alt=""><span class="glass" data-en="View screenshots ↗">查看界面 ↗</span></a>
 </article>
-</div>
-</section>
-<section class="wrap help" id="install">
-<h2 data-en="Installation">安装说明</h2>
-<details open><summary data-en="Install on Windows">如何安装？</summary>
-<p data-en="Download the x64 installer and run it on Windows. The installers are unsigned. Check the SHA-256 value below before running.">下载对应的 x64 安装包，在 Windows 上运行并按向导安装。两个安装包均未签名，建议运行前核对下方的 SHA-256 校验值。</p></details>
-<details><summary data-en="Verify downloads · SHA-256">下载校验 · SHA-256</summary>
-<p data-en="In PowerShell, run Get-FileHash on the downloaded file. Compare the full hash with the value for your version.">在 PowerShell 中运行 Get-FileHash，后接下载文件的完整路径。请逐位核对对应版本的校验值。</p>
-<h4>ComplexScope 2.5.4</h4><code>1B125568C2FF5551EDABAAF9BB2C98D1AE038D6A1456C42C51C8B58B384A1CC8</code>
-<h4>BreezeShell 1.0.6</h4><code>16A2228834BDE302EEE23B6AE7BA18EDF5DC5FE92802242EDDEA340026B3A6C1</code></details>
-<details><summary data-en="Getting started">第一次使用</summary>
-<p data-en="In ComplexScope, open the 1STP demo to explore the binding pocket, or load the 12-frame demo for trajectory analysis.">ComplexScope 可从「示例 1STP」开始查看结合口袋，或打开「12 帧轨迹示例」体验轨迹分析。</p>
-<p data-en="In BreezeShell, add an SSH host and connect. The SGE monitor requires a server with Grid Engine.">BreezeShell 中新建 SSH 主机并连接，即可使用终端和文件栏。队列监控需要服务器部署 SGE。</p></details>
-</section></main>
-<footer><div class="wrap"><b>© Melo</b><a href="personal.html#projects" data-en="Other projects">其他项目</a><a href="blog/index.html" data-en="Blog">博客</a><a href="about.html" data-en="About">关于</a><a href="feed.xml">RSS</a></div></footer>
+</section></main><footer><div class="wrap"><b>© Melo</b><a href="personal.html#projects" data-en="Other projects">其他项目</a><a href="blog/index.html" data-en="Blog">博客</a><a href="about.html" data-en="About">关于</a><a href="feed.xml">RSS</a></div></footer>
 <dialog aria-labelledby="product"><div class="row"><strong id="product"></strong><button id="close" aria-label="关闭">×</button></div><div id="tabs"></div><img id="shot" alt=""></dialog>
 </body></html>
