@@ -4,72 +4,286 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ComplexScope 和 BreezeShell</title>
-<meta name="description" content="Windows 科研软件。用 ComplexScope 分析蛋白质与配体相互作用及分子动力学轨迹，用 BreezeShell 管理 SSH、SFTP 和 SGE 作业。">
+<meta name="description" content="Windows 科研桌面软件。用 ComplexScope 分析蛋白质与配体相互作用及分子动力学轨迹，用 BreezeShell 管理 SSH、SFTP 和 SGE 作业。">
 <meta property="og:title" content="ComplexScope &amp; BreezeShell">
 <meta property="og:image" content="https://melozhao.github.io/assets/software/zh_pocket.png">
 <link rel="canonical" href="https://melozhao.github.io/">
 <link rel="icon" href="assets/software/fold.svg">
-<link rel="stylesheet" href="assets/software/site.css?v=4">
-<script defer src="assets/software/site.js?v=4"></script>
-<script defer src="assets/software/protein.js?v=4"></script>
+<link rel="stylesheet" href="assets/software/site.css?v=6">
+<script defer src="assets/software/site.js?v=6"></script>
+<script defer src="assets/software/protein.js?v=6"></script>
 </head>
-<body><svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol></svg>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+</svg>
 <a href="#main" class="skip" data-en="Skip to content">跳至正文</a>
-<header><div class="wrap bar"><a class="brand" href="#main"><img src="assets/software/fold.svg" width="36" height="36" alt="">ComplexScope <span>×</span> BreezeShell</a>
-<nav><a href="#guide" data-en="Guide">使用指南</a><a href="#updates" data-en="Updates">更新记录</a><a href="#feedback" data-en="Feedback">反馈问题</a><button id="lang" hidden>EN</button></nav></div></header>
+
+<header id="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#main">
+      <img src="assets/software/fold.svg" width="32" height="32" alt="">
+      ComplexScope <span>×</span> BreezeShell
+    </a>
+    <nav aria-label="主导航">
+      <a href="#studio" data-en="Showcase">实景预览</a>
+      <a href="#projects" data-en="Downloads">下载</a>
+      <a href="#guide" data-en="Guide">使用指南</a>
+      <a href="#updates" data-en="Updates">更新记录</a>
+      <a href="#feedback" data-en="Feedback">反馈问题</a>
+      <button id="lang" type="button" hidden>EN</button>
+    </nav>
+  </div>
+</header>
+
 <main id="main">
-<section class="cover"><div class="wrap lead">
-<div class="intro"><h1><span data-en="See the structure.">看清结构，</span><br><em data-en="Track every job.">掌握进度。</em></h1>
-<p><span data-en="Explore proteins and trajectories with ComplexScope.">用 ComplexScope 看蛋白结构与轨迹。</span><br><span data-en="Manage remote jobs with BreezeShell.">用 BreezeShell 管理远程文件与计算任务。</span></p>
-<div class="actions"><a href="#projects" class="primary"><svg><use href="#down"/></svg><span data-en="Windows downloads">下载 Windows 版</span></a>
-<a href="#guide" class="outline" data-en="Get started →">快速上手 →</a></div>
-<small>Windows x64 &nbsp; · &nbsp; ComplexScope 2.5.4 &nbsp; / &nbsp; BreezeShell 1.0.6</small>
-</div>
-<figure><img src="assets/software/ribbon.png" alt="1STP"><canvas width="1320" height="1092" tabindex="0" aria-label="1STP · ↔ ↕"></canvas>
-<figcaption><a href="https://www.rcsb.org/structure/1STP">1STP ↗</a><span data-en="Streptavidin · Drag to rotate">链霉亲和素 · 拖动旋转</span></figcaption></figure>
-</div>
-<div class="wrap rail glass"><a href="assets/software/zh_pocket.png" data-preview="complex" data-tab="0"><img src="assets/software/zh_pocket.png" alt=""><div><b data-en="Interactions">相互作用</b><small>ComplexScope ↗</small></div></a>
-<a href="assets/software/zh_md.png" data-preview="complex" data-tab="2"><img src="assets/software/zh_md.png" alt=""><div><b data-en="Trajectories">轨迹分析</b><small>ComplexScope ↗</small></div></a>
-<a href="assets/software/zh_sge.png" data-preview="breeze" data-tab="0"><img src="assets/software/zh_sge.png" alt=""><div><b data-en="Job monitor">作业监控</b><small>BreezeShell ↗</small></div></a>
-<a href="assets/software/zh_sftp.png" data-preview="breeze" data-tab="1"><img src="assets/software/zh_sftp.png" alt=""><div><b data-en="Remote files">远程文件</b><small>BreezeShell ↗</small></div></a>
-</div></section>
-<section class="wrap" id="projects">
-<div class="headline"><h2 data-en="Downloads">软件下载</h2><div class="switch glass"><a href="#complexscope">ComplexScope</a><a href="#breezeshell">BreezeShell</a></div></div>
-<article id="complexscope">
-<div class="description"><div class="name"><img src="assets/software/complex.png" alt=""><h3>ComplexScope</h3><small>v2.5.4</small></div>
-<p data-en="Inspect protein–ligand contacts in 2D and 3D. Load trajectories to plot RMSD, PCA and free energy landscapes.">联动查看蛋白质与配体的 2D、3D 相互作用，导入轨迹绘制 RMSD、主成分分析图和自由能景观图。</p>
-<div class="tags"><span>PDB / mmCIF</span><span>GRO / XTC</span><span>SVG / PNG</span></div>
-<div class="actions"><a class="primary" href="downloads/ComplexScope_2.5.4_x64-setup.exe" download><svg><use href="#down"/></svg><span data-en="Download">下载安装包</span><small>4.66 MiB</small></a></div></div>
-<a class="screen" href="assets/software/zh_pocket.png" data-preview="complex"><img src="assets/software/zh_pocket.png" alt=""><span class="glass" data-en="View screenshots ↗">查看界面 ↗</span></a>
-</article>
-<article id="breezeshell">
-<div class="description"><div class="name"><img src="assets/software/breeze.png" alt=""><h3>BreezeShell</h3><small>v1.0.6</small></div>
-<p data-en="Keep SSH and SFTP in sync. Monitor SGE tasks, open job logs and preview molecular structures without leaving the workspace.">在一个窗口同步 SSH 终端与 SFTP 目录，监控 SGE 子任务，查看日志、预览分子结构和绘制数据曲线。</p>
-<div class="tags"><span>SSH / SFTP</span><span>SGE</span><span>CLI / MCP</span></div>
-<div class="actions"><a class="primary" href="downloads/BreezeShell_1.0.6_x64-setup.exe" download><svg><use href="#down"/></svg><span data-en="Download">下载安装包</span><small>9.51 MiB</small></a></div></div>
-<a class="screen" href="assets/software/zh_sge.png" data-preview="breeze"><img src="assets/software/zh_sge.png" alt=""><span class="glass" data-en="View screenshots ↗">查看界面 ↗</span></a>
-</article>
-</section>
-<section class="wrap info" id="guide"><h2 data-en="Guide">使用指南</h2>
-<div class="pair">
-<div><h3>ComplexScope</h3>
-<ol>
-<li data-en="Open the 1STP example and select BTN as the ligand.">打开 1STP 示例，选择配体 BTN。</li>
-<li data-en="Use the 2D map to identify contacts. Rotate the 3D structure to inspect the pocket.">在 2D 图中查看接触残基，切到 3D 旋转观察结合口袋。</li>
-<li data-en="Open the 12-frame example and choose RMSD in trajectory analysis to plot structural changes.">打开 12 帧轨迹示例，在轨迹分析中选择 RMSD，查看结构随帧数的变化。</li>
-</ol></div>
-<div><h3>BreezeShell</h3>
-<ol>
-<li data-en="Add a host with its address, SSH port and username. Connect and verify the host fingerprint.">新建主机，填写地址、SSH 端口和用户名，连接时核对主机指纹。</li>
-<li data-en="Browse files in SFTP. Enable directory sync to follow the terminal path.">在 SFTP 文件栏浏览文件，打开目录同步，让文件栏跟随终端路径。</li>
-<li data-en="On an SGE cluster, open the queue monitor and filter by username to find your jobs.">若服务器部署了 SGE，打开队列监控，按用户名筛选自己的作业。</li>
-</ol></div></div></section>
-<section class="wrap info" id="updates"><h2 data-en="Release history">更新记录</h2>
-<p data-en="Published on this site · 2027-01-02">官网发布 · 2027-01-02</p>
-<div class="release"><b>ComplexScope 2.5.4</b><p data-en="Windows x64 installer. Includes 2D contacts, surface views and trajectory plots.">上线 Windows x64 安装包，提供 2D 相互作用、分子表面与轨迹图表。</p></div>
-<div class="release"><b>BreezeShell 1.0.6</b><p data-en="Windows x64 installer. Includes SSH, SFTP directory sync and SGE monitoring.">上线 Windows x64 安装包，提供 SSH 终端、SFTP 目录同步与 SGE 队列监控。</p></div></section>
-<section class="wrap info" id="feedback"><h2 data-en="Feedback">反馈问题</h2>
-<p data-en="Choose an app to open a public GitHub issue. Include the version and steps to reproduce. Remove passwords, host details and private data.">选择软件，在 GitHub 公开提交问题。请附版本和复现步骤，隐去密码、主机信息和私有数据。</p>
-<div class="actions"><a class="primary" href="https://github.com/MeloZhao/MeloZhao.github.io/issues/new?title=%5BComplexScope%5D%20">ComplexScope ↗</a><a class="primary" href="https://github.com/MeloZhao/MeloZhao.github.io/issues/new?title=%5BBreezeShell%5D%20">BreezeShell ↗</a></div></section></main><footer><div class="wrap"><a href="#guide" data-en="Guide">使用指南</a><a href="#updates" data-en="Updates">更新记录</a><a href="#feedback" data-en="Feedback">反馈问题</a></div></footer>
-<dialog aria-labelledby="product"><div class="row"><strong id="product"></strong><button id="close" aria-label="关闭">×</button></div><div id="tabs"></div><img id="shot" alt=""></dialog>
-</body></html>
+  <!-- Full-Screen Hero with Real 1STP + Biotin (BTN) WebGL Complex -->
+  <section class="cover" id="hero">
+    <div class="wrap lead">
+      <div class="intro">
+        <span class="eyebrow hero-eyebrow" data-en="WINDOWS X64 · NATIVE RUST WORKBENCH">WINDOWS X64 · 纯 RUST 原生科研工作台</span>
+        <h1><span data-en="See the structure.">看清结构，</span><br><em data-en="Track every job.">掌握进度。</em></h1>
+        <p>
+          <span data-en="Analyze protein–ligand complexes and MD trajectories in ComplexScope.">用 ComplexScope 深度解析蛋白-配体复合物与 MD 轨迹。</span><br>
+          <span data-en="Manage SSH terminals, synced SFTP and SGE queues in BreezeShell.">用 BreezeShell 高效管理远程终端、同步文件与 SGE 队列。</span>
+        </p>
+        <div class="actions">
+          <a href="#projects" class="primary"><svg><use href="#down"/></svg><span data-en="Download for Windows">下载 Windows 版</span></a>
+          <a href="#studio" class="outline" data-en="Explore interface →">实景功能演示 →</a>
+        </div>
+        <small>Windows x64 &nbsp;·&nbsp; ComplexScope 2.6.0 &nbsp;/&nbsp; BreezeShell 1.0.6 &nbsp;·&nbsp; <span data-en="Single binary · GUI + CLI + MCP">单程序集成 GUI · CLI · MCP</span></small>
+      </div>
+
+      <figure class="mol-stage">
+        <img src="assets/software/ribbon.png" alt="1STP Streptavidin with Biotin (BTN) ligand">
+        <canvas width="1320" height="1060" tabindex="0" aria-label="1STP Streptavidin-Biotin 3D complex"></canvas>
+        <figcaption class="mol-bar">
+          <div class="mol-meta">
+            <a href="https://www.rcsb.org/structure/1STP" target="_blank" rel="noopener">1STP ↗</a>
+            <span class="mol-key"><i class="dot-btn"></i>BTN</span>
+            <span class="mol-key"><i class="dot-hb"></i><span data-en="H-bond">氢键</span></span>
+            <span class="mol-hint" data-en="Drag to rotate · Scroll to zoom · Double-click to reset">拖动旋转 · 滚轮缩放 · 双击复位</span>
+          </div>
+          <button id="reset-3d" type="button" class="mol-reset" aria-label="重置视角" title="重置视角"><svg><use href="#reset"/></svg></button>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap rail glass-dark">
+      <a href="#studio" data-studio-jump="0">
+        <img src="assets/software/zh_pocket.png" alt="">
+        <div><b data-en="2D Interactions">2D 相互作用</b><small>ComplexScope ↗</small></div>
+      </a>
+      <a href="#studio" data-studio-jump="1">
+        <img src="assets/software/zh_hydro.png" alt="">
+        <div><b data-en="3D Surfaces">3D 分子表面</b><small>ComplexScope ↗</small></div>
+      </a>
+      <a href="#studio" data-studio-jump="2">
+        <img src="assets/software/zh_md.png" alt="">
+        <div><b data-en="MD Trajectories">MD 轨迹与 FEL</b><small>ComplexScope ↗</small></div>
+      </a>
+      <a href="#studio" data-studio-jump="3">
+        <img src="assets/software/zh_sge.png" alt="">
+        <div><b data-en="SGE &amp; SFTP">队列与远程文件</b><small>BreezeShell ↗</small></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Interactive Dark Feature Showcase Band (Scroll-Linked Narrative) -->
+  <section class="studio-band" id="studio">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow dark-eyebrow" data-en="LIVE INTERFACE SHOWCASE">工作流实景</span>
+          <h2 data-en="Built for daily structural &amp; HPC workflows">贴合科研日常的一体化界面</h2>
+        </div>
+        <div class="studio-tabs" role="tablist" aria-label="功能视图切换">
+          <button type="button" role="tab" aria-selected="true" data-studio="0" data-en="2D Contacts">2D 相互作用</button>
+          <button type="button" role="tab" aria-selected="false" data-studio="1" data-en="3D Surface">3D 表面与通道</button>
+          <button type="button" role="tab" aria-selected="false" data-studio="2" data-en="MD &amp; FEL">MD 轨迹分析</button>
+          <button type="button" role="tab" aria-selected="false" data-studio="3" data-en="SGE Queue">SGE 队列监控</button>
+          <button type="button" role="tab" aria-selected="false" data-studio="4" data-en="Synced SFTP">终端⇄SFTP 同步</button>
+          <button type="button" role="tab" aria-selected="false" data-studio="5" data-en="Dark Mode">深色工作台</button>
+        </div>
+      </div>
+
+      <div class="studio-grid" data-reveal>
+        <div class="studio-stage">
+          <a id="studio-zoom" class="studio-frame" href="assets/software/zh_pocket.png">
+            <img id="studio-img" src="assets/software/zh_pocket.png" alt="ComplexScope 2D & 3D interaction view" loading="lazy">
+            <span class="zoom-badge"><svg><use href="#expand"/></svg><span data-en="Inspect full resolution">放大查看原图</span></span>
+          </a>
+        </div>
+        <div class="studio-copy">
+          <span id="studio-app" class="studio-app">ComplexScope</span>
+          <h3 id="studio-title">2D 化学结构与 3D 结合口袋实时联动</h3>
+          <p id="studio-desc">真实还原氨基酸侧链与配体拓扑结构，自动避让标签与距离标注；点击任意残基即可同步聚焦 3D 结合口袋并筛选统计明细，支持纯白底 SVG/PNG 直接用于论文排版。</p>
+          <ul id="studio-points" class="studio-points"></ul>
+          <div class="studio-actions">
+            <a id="studio-dl" class="primary studio-cta" href="#complexscope"><span data-en="Jump to download">前往下载</span><svg><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Downloads Section -->
+  <section class="wrap section-light" id="projects">
+    <div class="headline" data-reveal>
+      <div>
+        <span class="eyebrow" data-en="WINDOWS X64 INSTALLERS">WINDOWS X64 安装包</span>
+        <h2 data-en="Downloads">软件下载</h2>
+      </div>
+      <div class="switch glass"><a href="#complexscope" aria-current="location">ComplexScope</a><a href="#breezeshell">BreezeShell</a></div>
+    </div>
+
+    <article id="complexscope" class="product-card" data-reveal>
+      <div class="description">
+        <div class="name">
+          <img src="assets/software/complex.png" alt="">
+          <h3>ComplexScope</h3>
+          <small class="ver">v2.6.0</small>
+        </div>
+        <p data-en="Original ChemDraw-angle 2D interaction engine with pocket contour ribbon, peptide backbone chains, 5 switchable presets (Pocket / Scientific / Minimal / Detailed / Classic), synced Maestro-style 3D pocket, electrostatic/hydrophobicity surfaces, and native GROMACS XTC analytics.">原创 2D 蛋白-配体相互作用引擎（ChemDraw 规范键角、渐变结合口袋彩带、肽链主链连线、5 套可切换预设），联动 3D 半透明骨架结合口袋、静电势/亲疏水表面与原生 GROMACS XTC 轨迹分析。</p>
+        <dl class="specs">
+          <div><dt data-en="Formats">支持格式</dt><dd>PDB · mmCIF · GRO · XTC</dd></div>
+          <div><dt data-en="Export">图表导出</dt><dd>SVG · 300 DPI PNG · Origin</dd></div>
+          <div><dt data-en="Automation">自动化接口</dt><dd>Built-in CLI · MCP Server</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="primary" href="downloads/ComplexScope_2.6.0_x64-setup.exe" download>
+            <svg><use href="#down"/></svg>
+            <span data-en="Download Setup">下载安装包</span>
+            <small>5.28 MiB</small>
+          </a>
+          <a class="ghost-dark" href="assets/software/zh_pocket.png" data-preview="complex" data-tab="0" data-en="Screenshots ↗">查看截图 ↗</a>
+        </div>
+      </div>
+      <a class="screen" href="assets/software/zh_pocket.png" data-preview="complex" data-tab="0">
+        <img src="assets/software/zh_pocket.png" alt="ComplexScope interface preview" loading="lazy">
+        <span class="glass" data-en="View screenshots ↗">查看界面 ↗</span>
+      </a>
+    </article>
+
+    <article id="breezeshell" class="product-card" data-reveal>
+      <div class="description">
+        <div class="name">
+          <img src="assets/software/breeze.png" alt="">
+          <h3>BreezeShell</h3>
+          <small class="ver">v1.0.6</small>
+        </div>
+        <p data-en="Keep SSH terminals and SFTP directories in two-way sync. Monitor SGE cluster queues with finish alerts, preview 3D structures and plot XVG/DAT curves directly over SFTP.">在一个轻量窗口中保持 SSH 终端与 SFTP 目录双向同步，实时监控 SGE 集群作业与完工通知，并支持远端 3D 蛋白预览、XVG/DAT 科研绘图与十万行竖列编辑。</p>
+        <dl class="specs">
+          <div><dt data-en="Remote">远程连接</dt><dd>SSH · Synced SFTP · Tunnel</dd></div>
+          <div><dt data-en="Cluster">集群运维</dt><dd>SGE Queue · Email Alerts</dd></div>
+          <div><dt data-en="Automation">自动化接口</dt><dd>Built-in CLI · 12-Tool MCP</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="primary" href="downloads/BreezeShell_1.0.6_x64-setup.exe" download>
+            <svg><use href="#down"/></svg>
+            <span data-en="Download Setup">下载安装包</span>
+            <small>9.51 MiB</small>
+          </a>
+          <a class="ghost-dark" href="assets/software/zh_sge.png" data-preview="breeze" data-tab="0" data-en="Screenshots ↗">查看截图 ↗</a>
+        </div>
+      </div>
+      <a class="screen" href="assets/software/zh_sge.png" data-preview="breeze" data-tab="0">
+        <img src="assets/software/zh_sge.png" alt="BreezeShell interface preview" loading="lazy">
+        <span class="glass" data-en="View screenshots ↗">查看界面 ↗</span>
+      </a>
+    </article>
+  </section>
+
+  <!-- Quick-Start Guide -->
+  <section class="wrap info" id="guide" data-reveal>
+    <span class="eyebrow" data-en="QUICK START">快速上手</span>
+    <h2 data-en="Guide">使用指南</h2>
+    <div class="pair">
+      <div>
+        <h3>ComplexScope</h3>
+        <ol>
+          <li data-en="Open the bundled 1STP example or drag any PDB / mmCIF / GRO structure into the window.">打开内置 1STP 示例，或直接拖入任意 PDB / mmCIF / GRO 复合物结构。</li>
+          <li data-en="Switch between Pocket, Scientific, Minimal, Detailed and Classic 2D presets, drag residues or labels freely, and inspect the synced 3D pocket.">在 2D 相互作用图中一键切换 Pocket / Scientific / Minimal / Detailed / Classic 五套样式，自由拖拽残基与标签，并实时联动 3D 结合口袋。</li>
+          <li data-en="Load an XTC or multi-MODEL PDB trajectory to generate RMSD, RMSF, Rg, SASA and 2D FEL charts in the Preset Gallery.">导入 GROMACS XTC 或多帧 PDB 轨迹，一键生成 RMSD、RMSF、Rg、SASA 与 2D 自由能景观图并批量导出。</li>
+        </ol>
+      </div>
+      <div>
+        <h3>BreezeShell</h3>
+        <ol>
+          <li data-en="Import existing hosts from ~/.ssh/config automatically or add a new SSH profile with default directory.">自动读取 ~/.ssh/config 主机，或新建 SSH 连接并配置登录后默认进入的工作目录。</li>
+          <li data-en="Enable two-way Terminal ⇄ SFTP directory sync; click PDB, XVG or log files to preview or column-edit inline.">开启终端 ⇄ SFTP 目录双向同步；单击远端 PDB、XVG 或日志即可直接 3D 预览、出图或竖列编辑。</li>
+          <li data-en="Open the SGE queue panel to monitor running/queued jobs, watch completion status and configure SMTP alerts.">在部署了 SGE 的计算节点上打开队列监控，按用户筛选作业、盯住完工并自动发送通知。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Release History -->
+  <section class="wrap info" id="updates" data-reveal>
+    <span class="eyebrow" data-en="CHANGELOG">版本记录</span>
+    <h2 data-en="Release history">更新记录</h2>
+    <p class="section-sub" data-en="Official Windows x64 releases published on this site.">本页同步维护两款软件的 Windows x64 正式安装包与主要更新。</p>
+    <div class="release-list">
+      <div class="release">
+        <div><b>ComplexScope 2.6.0</b><small>2027-01-02</small></div>
+        <p data-en="Windows x64 installer. Original 2D interaction engine overhaul: pure-Rust ChemDraw 120°/108° ligand SDG with chiral wedges, smooth multi-color pocket contour ribbon with solvent exposure halos, sequential peptide backbone chain, Pocket &amp; Scientific 5-preset system, rich multi-column legend, metal &amp; water-bridge detection, and translucent 3D pocket backdrop with synced distance labels.">重构原创 2D 相互作用引擎：内置纯 Rust ChemDraw 规范键角生成器与手性楔键、渐变结合口袋彩带与溶剂暴露灰晕、肽链主链连线、Pocket / Scientific 等 5 套出版预设、多列完整图例、金属配位与水桥检测，并升级 3D 半透明蛋白骨架口袋视图与同步距离标注。</p>
+      </div>
+      <div class="release">
+        <div><b>ComplexScope 2.5.4</b><small>2027-01-02</small></div>
+        <p data-en="Windows x64 installer. Real sidechain 2D interaction engine, customizable legends/fonts, 3D electrostatic &amp; hydrophobicity surfaces, and full MD trajectory analytics.">上线 Windows x64 安装包，提供真实侧链 2D 相互作用图、可定制图例字体、3D 静电势/亲疏水表面与完整 MD 轨迹图表。</p>
+      </div>
+      <div class="release">
+        <div><b>BreezeShell 1.0.6</b><small>2027-01-01</small></div>
+        <p data-en="Windows x64 installer. Concurrent SSH/SFTP sync, human-readable SGE queue monitoring, global bilingual UI, and unified CLI/MCP.">上线 Windows x64 安装包，提供并发 SSH/SFTP 双向同步、文字化 SGE 队列监控、全局中英文界面与单程序 CLI/MCP。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section class="wrap info" id="feedback" data-reveal>
+    <span class="eyebrow" data-en="SUPPORT &amp; ISSUES">反馈与支持</span>
+    <h2 data-en="Feedback">反馈问题</h2>
+    <p class="section-sub" data-en="Choose an app to open a public GitHub issue. Include the version and steps to reproduce, and remove passwords, host details or private structures.">选择对应软件在 GitHub 提交公开 Issue。请附上版本号与复现步骤，并务必移除密码、主机地址及未公开结构数据。</p>
+    <div class="actions">
+      <a class="primary" href="https://github.com/MeloZhao/MeloZhao.github.io/issues/new?title=%5BComplexScope%5D%20" target="_blank" rel="noopener">ComplexScope Issue ↗</a>
+      <a class="ghost-dark" href="https://github.com/MeloZhao/MeloZhao.github.io/issues/new?title=%5BBreezeShell%5D%20" target="_blank" rel="noopener">BreezeShell Issue ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-bar">
+    <div class="foot-brand">
+      <img src="assets/software/fold.svg" width="22" height="22" alt="">
+      <b>ComplexScope × BreezeShell</b>
+      <small data-en="Windows x64 · Scientific Desktop Suite">Windows x64 科研桌面套件</small>
+    </div>
+    <div class="foot-links">
+      <a href="#studio" data-en="Showcase">实景预览</a>
+      <a href="#projects" data-en="Downloads">下载</a>
+      <a href="#guide" data-en="Guide">使用指南</a>
+      <a href="#updates" data-en="Updates">更新记录</a>
+      <a href="#feedback" data-en="Feedback">反馈问题</a>
+      <a href="https://github.com/MeloZhao/MeloZhao.github.io/issues" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-labelledby="product">
+  <div class="dlg-head">
+    <div class="dlg-title">
+      <strong id="product"></strong>
+      <div id="tabs"></div>
+    </div>
+    <button id="close" type="button" aria-label="关闭">×</button>
+  </div>
+  <div class="dlg-body">
+    <img id="shot" alt="">
+    <p id="shot-cap" class="dlg-cap"></p>
+  </div>
+</dialog>
+</body>
+</html>
