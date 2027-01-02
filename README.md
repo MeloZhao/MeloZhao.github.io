@@ -1,6 +1,6 @@
 # MeloZhao.github.io
 
-个人博客 —— 液态玻璃 / 简约科技风。
+ComplexScope 与 BreezeShell 官网，保留个人主页和博客。
 纯静态，零依赖，写 Markdown 就能发文章。
 
 ## 技术栈
@@ -16,13 +16,14 @@
 ├── build.py                  # 静态站点生成器
 ├── posts/                    # 文章源文件（Markdown）
 │   └── xxx.md
-├── templates/                # 预留（当前模板内联在 build.py）
+├── templates/                # software.html 为软件官网模板
 ├── assets/
 │   ├── css/style.css         # 全部样式（设计系统在文件顶部变量区）
 │   ├── fonts/                # 自托管字体（Instrument Serif / JetBrains Mono）
 │   ├── img/hero-dawn.jpg     # 首屏风景图（Unsplash，166 KB）
 │   └── js/main.js            # 主题切换 / 入场动画 / TOC / 复制代码
 ├── blog/                     # ← 自动生成，勿手改
+├── personal.html             # 原个人主页，随博客更新
 ├── index.html                # ← 自动生成
 ├── about.html                # ← 自动生成
 ├── feed.xml / sitemap.xml    # ← 自动生成
@@ -142,3 +143,7 @@ GitHub Pages → Settings → Pages → Source 选 `Deploy from a branch`，
 首页、博客列表、文章和关于页通过 `build.py` 生成。首页的两个阅读项目各自独立，路径为 `maoxuan/` 和 `reading-tree/`。修改文章后运行 `python3 build.py` 即可更新首页、归档、站内搜索、订阅源和站点地图。搜索可用 ⌘K 或 Ctrl+K 打开。页面的主题选择保存在本机。
 
 新版使用 `assets/img/ink.jpg`、`assets/img/books.jpg` 和 `reading-tree/art/hero.jpg`。上文的玻璃材质和首屏动效说明适用于旧版。
+
+## 软件更新
+
+在 downloads/ 中放入公开的 Windows x64 安装包，在 templates/software.html 同步版本、下载链接、包大小和 SHA-256。运行 python build.py 生成首页。样式、脚本和示例图在 assets/software/。

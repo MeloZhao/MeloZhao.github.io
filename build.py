@@ -654,7 +654,7 @@ def build_feed(posts):
 
 
 def build_sitemap(posts):
-    urls = ["", "about.html", "blog/index.html", "maoxuan/", "reading-tree/"]
+    urls = ["", "personal.html", "about.html", "blog/index.html", "maoxuan/", "reading-tree/"]
     urls += ["blog/%s.html" % p["slug"] for p in posts]
     body = "".join(
         "  <url><loc>%s/%s</loc></url>\n" % (SITE["url"], u) for u in urls
@@ -674,7 +674,8 @@ def main():
     if not BLOG_DIR.exists():
         BLOG_DIR.mkdir(parents=True)
 
-    (ROOT / "index.html").write_text(build_index(posts), encoding="utf-8")
+    (ROOT / "personal.html").write_text(build_index(posts), encoding="utf-8")
+    shutil.copyfile(ROOT / "templates/software.html", ROOT / "index.html")
     (ROOT / "about.html").write_text(build_about(), encoding="utf-8")
     (BLOG_DIR / "index.html").write_text(build_blog_index(posts), encoding="utf-8")
 
