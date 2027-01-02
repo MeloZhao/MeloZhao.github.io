@@ -3,28 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ComplexScope 和 BreezeShell · Melo</title>
-<meta name="description" content="Melo 的 Windows 科研软件。用 ComplexScope 分析蛋白质与配体相互作用及分子动力学轨迹，用 BreezeShell 管理 SSH、SFTP 和 SGE 作业。">
-<meta property="og:title" content="ComplexScope &amp; BreezeShell · Melo">
+<title>ComplexScope 和 BreezeShell</title>
+<meta name="description" content="Windows 科研软件。用 ComplexScope 分析蛋白质与配体相互作用及分子动力学轨迹，用 BreezeShell 管理 SSH、SFTP 和 SGE 作业。">
+<meta property="og:title" content="ComplexScope &amp; BreezeShell">
 <meta property="og:image" content="https://melozhao.github.io/assets/software/zh_pocket.png">
 <link rel="canonical" href="https://melozhao.github.io/">
-<link rel="icon" href="assets/software/m.svg">
-<link rel="stylesheet" href="assets/software/site.css?v=3">
-<script defer src="assets/software/site.js?v=3"></script>
-<script defer src="assets/software/glass.js?v=3"></script>
+<link rel="icon" href="assets/software/fold.svg">
+<link rel="stylesheet" href="assets/software/site.css?v=4">
+<script defer src="assets/software/site.js?v=4"></script>
+<script defer src="assets/software/protein.js?v=4"></script>
 </head>
 <body><svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol></svg>
 <a href="#main" class="skip" data-en="Skip to content">跳至正文</a>
-<header class="wrap glass"><a class="brand" href="./"><img src="assets/software/m.svg" alt="" width="30" height="30">Melo</a>
-<nav><a href="./" aria-current="page" data-en="Software">软件</a><a href="personal.html" data-en="Personal">个人主页</a><a href="blog/index.html" data-en="Blog">博客</a><a href="about.html" data-en="About">关于</a></nav><div class="tools"><button id="lang" hidden>EN</button><a class="git" href="https://github.com/MeloZhao">GitHub ↗</a></div></header>
+<header><div class="wrap bar"><a class="brand" href="#main"><img src="assets/software/fold.svg" width="36" height="36" alt="">ComplexScope <span>×</span> BreezeShell</a>
+<nav><a href="#guide" data-en="Guide">使用指南</a><a href="#updates" data-en="Updates">更新记录</a><a href="#feedback" data-en="Feedback">反馈问题</a><button id="lang" hidden>EN</button></nav></div></header>
 <main id="main">
-<section class="wrap hero">
-<div class="intro"><div class="kicker">Melo Software</div>
-<h1><span data-en="Molecular analysis">分子分析</span><br><em data-en="Remote computing">远程计算</em></h1>
-<p data-en="Explore a binding pocket or follow a job on your cluster, right from your Windows desktop.">从观察蛋白质结合口袋，到跟踪集群作业进度。</p>
-<div class="actions"><a class="primary" href="#projects"><svg><use href="#down"/></svg><span data-en="Downloads">下载软件</span></a><small>Windows x64</small></div></div><div class="art">
-<canvas width="1320" height="1100" aria-hidden="true"></canvas>
-<a class="float glass" href="#complexscope"><img src="assets/software/complex.png" alt="">ComplexScope<span aria-hidden="true">↗</span></a><a class="float glass" href="#breezeshell"><img src="assets/software/breeze.png" alt="">BreezeShell<span aria-hidden="true">↗</span></a>
+<section class="cover"><div class="wrap lead">
+<div class="intro"><h1><span data-en="See the structure.">看清结构，</span><br><em data-en="Track every job.">掌握进度。</em></h1>
+<p><span data-en="Explore proteins and trajectories with ComplexScope.">用 ComplexScope 看蛋白结构与轨迹。</span><br><span data-en="Manage remote jobs with BreezeShell.">用 BreezeShell 管理远程文件与计算任务。</span></p>
+<div class="actions"><a href="#projects" class="primary"><svg><use href="#down"/></svg><span data-en="Windows downloads">下载 Windows 版</span></a>
+<a href="#guide" class="outline" data-en="Get started →">快速上手 →</a></div>
+<small>Windows x64 &nbsp; · &nbsp; ComplexScope 2.5.4 &nbsp; / &nbsp; BreezeShell 1.0.6</small>
+</div>
+<figure><img src="assets/software/ribbon.png" alt="1STP"><canvas width="1320" height="1092" tabindex="0" aria-label="1STP · ↔ ↕"></canvas>
+<figcaption><a href="https://www.rcsb.org/structure/1STP">1STP ↗</a><span data-en="Streptavidin · Drag to rotate">链霉亲和素 · 拖动旋转</span></figcaption></figure>
+</div>
+<div class="wrap rail glass"><a href="assets/software/zh_pocket.png" data-preview="complex" data-tab="0"><img src="assets/software/zh_pocket.png" alt=""><div><b data-en="Interactions">相互作用</b><small>ComplexScope ↗</small></div></a>
+<a href="assets/software/zh_md.png" data-preview="complex" data-tab="2"><img src="assets/software/zh_md.png" alt=""><div><b data-en="Trajectories">轨迹分析</b><small>ComplexScope ↗</small></div></a>
+<a href="assets/software/zh_sge.png" data-preview="breeze" data-tab="0"><img src="assets/software/zh_sge.png" alt=""><div><b data-en="Job monitor">作业监控</b><small>BreezeShell ↗</small></div></a>
+<a href="assets/software/zh_sftp.png" data-preview="breeze" data-tab="1"><img src="assets/software/zh_sftp.png" alt=""><div><b data-en="Remote files">远程文件</b><small>BreezeShell ↗</small></div></a>
 </div></section>
 <section class="wrap" id="projects">
 <div class="headline"><h2 data-en="Downloads">软件下载</h2><div class="switch glass"><a href="#complexscope">ComplexScope</a><a href="#breezeshell">BreezeShell</a></div></div>
@@ -42,6 +49,27 @@
 <div class="actions"><a class="primary" href="downloads/BreezeShell_1.0.6_x64-setup.exe" download><svg><use href="#down"/></svg><span data-en="Download">下载安装包</span><small>9.51 MiB</small></a></div></div>
 <a class="screen" href="assets/software/zh_sge.png" data-preview="breeze"><img src="assets/software/zh_sge.png" alt=""><span class="glass" data-en="View screenshots ↗">查看界面 ↗</span></a>
 </article>
-</section></main><footer><div class="wrap"><b>© Melo</b><a href="personal.html#projects" data-en="Other projects">其他项目</a><a href="blog/index.html" data-en="Blog">博客</a><a href="about.html" data-en="About">关于</a><a href="feed.xml">RSS</a></div></footer>
+</section>
+<section class="wrap info" id="guide"><h2 data-en="Guide">使用指南</h2>
+<div class="pair">
+<div><h3>ComplexScope</h3>
+<ol>
+<li data-en="Open the 1STP example and select BTN as the ligand.">打开 1STP 示例，选择配体 BTN。</li>
+<li data-en="Use the 2D map to identify contacts. Rotate the 3D structure to inspect the pocket.">在 2D 图中查看接触残基，切到 3D 旋转观察结合口袋。</li>
+<li data-en="Open the 12-frame example and choose RMSD in trajectory analysis to plot structural changes.">打开 12 帧轨迹示例，在轨迹分析中选择 RMSD，查看结构随帧数的变化。</li>
+</ol></div>
+<div><h3>BreezeShell</h3>
+<ol>
+<li data-en="Add a host with its address, SSH port and username. Connect and verify the host fingerprint.">新建主机，填写地址、SSH 端口和用户名，连接时核对主机指纹。</li>
+<li data-en="Browse files in SFTP. Enable directory sync to follow the terminal path.">在 SFTP 文件栏浏览文件，打开目录同步，让文件栏跟随终端路径。</li>
+<li data-en="On an SGE cluster, open the queue monitor and filter by username to find your jobs.">若服务器部署了 SGE，打开队列监控，按用户名筛选自己的作业。</li>
+</ol></div></div></section>
+<section class="wrap info" id="updates"><h2 data-en="Release history">更新记录</h2>
+<p data-en="Published on this site · 2027-01-02">官网发布 · 2027-01-02</p>
+<div class="release"><b>ComplexScope 2.5.4</b><p data-en="Windows x64 installer. Includes 2D contacts, surface views and trajectory plots.">上线 Windows x64 安装包，提供 2D 相互作用、分子表面与轨迹图表。</p></div>
+<div class="release"><b>BreezeShell 1.0.6</b><p data-en="Windows x64 installer. Includes SSH, SFTP directory sync and SGE monitoring.">上线 Windows x64 安装包，提供 SSH 终端、SFTP 目录同步与 SGE 队列监控。</p></div></section>
+<section class="wrap info" id="feedback"><h2 data-en="Feedback">反馈问题</h2>
+<p data-en="Choose an app to open a public GitHub issue. Include the version and steps to reproduce. Remove passwords, host details and private data.">选择软件，在 GitHub 公开提交问题。请附版本和复现步骤，隐去密码、主机信息和私有数据。</p>
+<div class="actions"><a class="primary" href="https://github.com/MeloZhao/MeloZhao.github.io/issues/new?title=%5BComplexScope%5D%20">ComplexScope ↗</a><a class="primary" href="https://github.com/MeloZhao/MeloZhao.github.io/issues/new?title=%5BBreezeShell%5D%20">BreezeShell ↗</a></div></section></main><footer><div class="wrap"><a href="#guide" data-en="Guide">使用指南</a><a href="#updates" data-en="Updates">更新记录</a><a href="#feedback" data-en="Feedback">反馈问题</a></div></footer>
 <dialog aria-labelledby="product"><div class="row"><strong id="product"></strong><button id="close" aria-label="关闭">×</button></div><div id="tabs"></div><img id="shot" alt=""></dialog>
 </body></html>

@@ -1,6 +1,6 @@
 # MeloZhao.github.io
 
-ComplexScope 与 BreezeShell 官网，保留个人主页和博客。
+ComplexScope 与 BreezeShell 官网，保留博客归档。
 纯静态，零依赖，写 Markdown 就能发文章。
 
 ## 技术栈
@@ -16,14 +16,13 @@ ComplexScope 与 BreezeShell 官网，保留个人主页和博客。
 ├── build.py                  # 静态站点生成器
 ├── posts/                    # 文章源文件（Markdown）
 │   └── xxx.md
-├── templates/                # software.html 为软件官网模板，personal.html 为个人主页模板
+├── templates/                # software.html 为软件官网模板
 ├── assets/
 │   ├── css/style.css         # 全部样式（设计系统在文件顶部变量区）
 │   ├── fonts/                # 自托管字体（Instrument Serif / JetBrains Mono）
 │   ├── img/hero-dawn.jpg     # 首屏风景图（Unsplash，166 KB）
 │   └── js/main.js            # 主题切换 / 入场动画 / TOC / 复制代码
 ├── blog/                     # ← 自动生成，勿手改
-├── personal.html             # 原个人主页，随博客更新
 ├── index.html                # ← 自动生成
 ├── about.html                # ← 自动生成
 ├── feed.xml / sitemap.xml    # ← 自动生成
